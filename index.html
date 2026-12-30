@@ -1,0 +1,1419 @@
+
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#203e34">
+<title>Fisher Fitness</title>
+
+<style>
+:root {
+  --green: #265b48;
+  --dark: #203e34;
+  --cream: #f6f3ec;
+  --ochre: #c3823c;
+  --muted: #687770;
+  --border: #e1e5dc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: #20352b;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  padding-bottom: 90px;
+}
+button, input, select, textarea {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 12px;
+  padding: 13px 16px;
+  font-weight: bold;
+}
+button:disabled { opacity: .5; }
+.primary {
+  background: var(--green);
+  color: white;
+  width: 100%;
+}
+.secondary {
+  background: #deebe0;
+  color: var(--green);
+}
+.danger {
+  background: #f7e4df;
+  color: #963d32;
+}
+.plain {
+  background: white;
+  border: 1px solid var(--border);
+  color: var(--dark);
+}
+.container {
+  max-width: 780px;
+  margin: auto;
+  padding: 15px;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 6px 0 20px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: bold;
+}
+.brand img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+.profiles {
+  display: flex;
+  background: #e4e7de;
+  border-radius: 30px;
+  padding: 3px;
+}
+.profiles button {
+  background: transparent;
+  padding: 9px 12px;
+  border-radius: 30px;
+  color: var(--muted);
+}
+.profiles .active {
+  background: white;
+  color: var(--green);
+}
+.hero {
+  background: var(--dark);
+  color: white;
+  padding: 28px 22px;
+  border-radius: 24px;
+}
+.hero p { color: #d8e4d9; }
+.hero button {
+  background: #d8edbd;
+  color: var(--dark);
+}
+h1 {
+  margin: 8px 0 16px;
+  font-size: 29px;
+}
+h2 { font-size: 22px; }
+h3 { margin: 0 0 6px; }
+p { line-height: 1.5; }
+small, .muted { color: var(--muted); }
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px;
+  margin: 12px 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.choice {
+  background: white;
+  border: 1px solid var(--border);
+  color: var(--dark);
+  min-height: 135px;
+  text-align: left;
+  border-radius: 18px;
+}
+.choice strong {
+  display: block;
+  font-size: 17px;
+  margin: 10px 0;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 8px;
+  margin: 15px 0;
+}
+.stat {
+  background: white;
+  border-radius: 14px;
+  padding: 13px 10px;
+}
+.stat strong {
+  display: block;
+  font-size: 24px;
+  color: var(--green);
+}
+label {
+  font-size: 14px;
+  font-weight: bold;
+}
+input:not([type=checkbox]), select, textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  margin: 5px 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #f7f8f4;
+  color: var(--dark);
+}
+.set-row {
+  display: grid;
+  grid-template-columns: 40px 1fr 1fr;
+  align-items: center;
+  gap: 10px;
+}
+.set-row input { margin: 5px 0; }
+.rating {
+  display: grid;
+  grid-template-columns: repeat(10,1fr);
+  gap: 3px;
+  margin: 10px 0;
+}
+.rating button {
+  padding: 10px 0;
+  background: #edf0e9;
+  border-radius: 7px;
+  min-width: 0;
+  font-size: 14px;
+}
+.rating .selected {
+  background: var(--green);
+  color: white;
+}
+.rating-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+  flex-wrap: wrap;
+}
+.notice {
+  background: #fff2dd;
+  color: #765325;
+  border-radius: 12px;
+  padding: 12px;
+  margin: 10px 0;
+}
+.recommendation {
+  background: #e8f0e5;
+  color: #265b48;
+  border-radius: 12px;
+  padding: 12px;
+  margin: 12px 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.skipped { opacity: .55; }
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 5px calc(8px + env(safe-area-inset-bottom));
+  z-index: 99;
+}
+nav button {
+  color: var(--green);
+  background: transparent;
+  padding: 9px;
+  font-size: 13px;
+}
+nav button span {
+  display: block;
+  font-size: 22px;
+}
+.history {
+  width: 100%;
+  text-align: left;
+  background: white;
+  color: var(--dark);
+  border: 1px solid var(--border);
+  margin: 6px 0;
+  padding: 17px;
+}
+.progress {
+  background: #e0e5db;
+  height: 8px;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+.progress div {
+  background: #66996f;
+  height: 100%;
+}
+#toast {
+  position: fixed;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 20px;
+  background: var(--dark);
+  color: white;
+  border-radius: 12px;
+  z-index: 100;
+  max-width: 90%;
+  display: none;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div class="brand">
+    <img src="fisher-logo.png"
+         alt="Fisher family logo"
+         onerror="this.style.display='none'">
+    <span>FISHER<br>FITNESS</span>
+  </div>
+  <div class="profiles" id="profiles"></div>
+</header>
+
+<main id="main"></main>
+</div>
+
+<nav>
+  <button onclick="go('home')">
+    <span>⌂</span>Home
+  </button>
+  <button onclick="go('new')">
+    <span>＋</span>New Workout
+  </button>
+  <button onclick="go('history')">
+    <span>◷</span>History
+  </button>
+  <button onclick="go('settings')">
+    <span>⚙</span>Settings
+  </button>
+</nav>
+
+<div id="toast"></div>
+
+<script>
+const USERS = ['Ang', 'Peta'];
+
+const TYPES = {
+  lower: 'Lower Body',
+  upper: 'Upper Body',
+  full: 'Full Body',
+  cardio: 'Cardio'
+};
+
+const machine = (id, name, target = 12) =>
+  ({ id, name, kind: 'weight', target });
+
+const body = (id, name, target = 10) =>
+  ({ id, name, kind: 'body', target });
+
+const cardio = (id, name, mins = 10) =>
+  ({ id, name, kind: 'cardio', mins });
+
+const EX = {
+  legpress: machine('legpress', 'Leg Press'),
+  legcurl: machine('legcurl', 'Seated Leg Curl'),
+  legext: machine('legext', 'Leg Extension'),
+  hipabd: machine('hipabd', 'Hip Abduction'),
+  hipadd: machine('hipadd', 'Hip Adduction'),
+  chest: machine('chest', 'Chest Press', 10),
+  row: machine('row', 'Seated Row — Neutral Grip'),
+  lat: machine('lat', 'Lat Pulldown'),
+  shoulder: machine('shoulder', 'Shoulder Press', 10),
+  bicep: machine('bicep', 'Bicep Curl Machine'),
+  tricep: machine('tricep', 'Cable Tricep Pushdown'),
+  calf: body('calf', 'Supported Calf Raises', 12),
+  bridge: body('bridge', 'Glute Bridges', 12),
+  sit: body('sit', 'Sit-to-Stand', 10),
+  heel: body('heel', 'Supine Heel Taps', 10),
+  push: body('push', 'Push-up Progression', 8),
+  walk: cardio('walk', 'Treadmill Walk', 15),
+  elliptical: cardio('elliptical', 'Elliptical', 10),
+  stairs: cardio('stairs', 'StairMaster', 5),
+  rowing: cardio('rowing', 'Rowing Machine', 5),
+  bike: cardio('bike', 'Stationary Bike', 10)
+};
+
+const defaults = () => ({
+  profile: 'Ang',
+  logs: { Ang: [], Peta: [] },
+  drafts: { Ang: null, Peta: null },
+  cleared: { Ang: [], Peta: [] },
+  deleted: { Ang: [], Peta: [] }
+});
+
+let state = defaults();
+
+try {
+  const stored = JSON.parse(
+    localStorage.getItem('fisher-fitness-data') || 'null'
+  );
+
+  if (
+    stored &&
+    USERS.includes(stored.profile) &&
+    USERS.every(p =>
+      Array.isArray(stored.logs?.[p]) &&
+      Array.isArray(stored.deleted?.[p]) &&
+      Array.isArray(stored.cleared?.[p])
+    ) &&
+    stored.drafts
+  ) {
+    state = stored;
+  }
+} catch (error) {}
+
+const emptyConnection = () => ({
+  url: '',
+  key: '',
+  known: []
+});
+
+let connections = {
+  Ang: emptyConnection(),
+  Peta: emptyConnection()
+};
+
+try {
+  const stored = JSON.parse(
+    localStorage.getItem('fisher-fitness-connection') || 'null'
+  );
+
+  if (stored) {
+    USERS.forEach(p => {
+      if (stored[p]) {
+        connections[p] = {
+          ...emptyConnection(),
+          ...stored[p]
+        };
+      }
+    });
+  }
+} catch (error) {}
+
+let page = 'home';
+let currentId = null;
+let busy = { Ang: false, Peta: false };
+let status = { Ang: '', Peta: '' };
+let timer;
+
+const $ = id => document.getElementById(id);
+const profile = () => state.profile;
+const logs = () => state.logs[profile()];
+const draft = () => state.drafts[profile()];
+
+function safe(value) {
+  return String(value ?? '').replace(
+    /[&<>"']/g,
+    c => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    })[c]
+  );
+}
+
+function save() {
+  try {
+    localStorage.setItem(
+      'fisher-fitness-data',
+      JSON.stringify(state)
+    );
+
+    return true;
+  } catch (error) {
+    toast('Storage unavailable. Keep this page open.');
+    return false;
+  }
+}
+
+function saveConnections() {
+  try {
+    localStorage.setItem(
+      'fisher-fitness-connection',
+      JSON.stringify(connections)
+    );
+  } catch (error) {
+    toast('Connection could not be remembered.');
+  }
+}
+
+function toast(message) {
+  $('toast').textContent = message;
+  $('toast').style.display = 'block';
+
+  clearTimeout(timer);
+
+  timer = setTimeout(() => {
+    $('toast').style.display = 'none';
+  }, 3000);
+}
+
+function chooseProfile(name) {
+  if (!USERS.includes(name)) return;
+
+  state.profile = name;
+  save();
+  go('home');
+  sync(name);
+}
+
+function go(next) {
+  page = next;
+  render();
+  window.scrollTo(0, 0);
+}
+
+function dateLabel(date) {
+  return new Date(date).toLocaleDateString('en-AU', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric'
+  });
+}
+
+function filled(value) {
+  return value !== '' &&
+    value != null &&
+    Number.isFinite(Number(value));
+}
+
+function validSet(item, entry) {
+  return filled(entry.reps) &&
+    Number.isInteger(Number(entry.reps)) &&
+    Number(entry.reps) > 0 &&
+    Number(entry.reps) <= 200 &&
+    (
+      item.kind === 'body' ||
+      (
+        filled(entry.weight) &&
+        Number(entry.weight) >= 0 &&
+        Number(entry.weight) <= 500
+      )
+    );
+}
+
+function completed(item) {
+  if (item.skipped) return false;
+
+  if (item.kind === 'cardio') {
+    return Number(item.minutes) > 0 &&
+      Number(item.minutes) <= 600;
+  }
+
+  return item.entries.some(
+    entry => validSet(item, entry)
+  );
+}
+
+function summary(workout) {
+  const items = workout.items.filter(completed);
+
+  return {
+    count: items.length,
+    sets: items
+      .filter(i => i.kind !== 'cardio')
+      .reduce((n, i) => n + i.entries.filter(
+        e => validSet(i, e)
+      ).length, 0),
+    mins: items
+      .filter(i => i.kind === 'cardio')
+      .reduce((n, i) => n + Number(i.minutes), 0)
+  };
+}
+
+function allowed(id) {
+  if (profile() === 'Ang') return true;
+
+  if (['shoulder', 'lat', 'push', 'rowing'].includes(id)) {
+    return false;
+  }
+
+  if (['chest', 'row', 'bicep', 'tricep'].includes(id)) {
+    return state.cleared.Peta.includes(id);
+  }
+
+  return true;
+}
+
+function getPlan(type) {
+  const plans = {
+    lower: [
+      'legpress', 'legcurl', 'legext',
+      'hipabd', 'hipadd', 'calf', 'sit', 'walk'
+    ],
+    upper: profile() === 'Ang'
+      ? [
+          'push', 'chest', 'lat', 'row',
+          'shoulder', 'bicep', 'tricep', 'heel', 'walk'
+        ]
+      : [
+          'chest', 'row', 'bicep', 'tricep',
+          'sit', 'heel', 'walk'
+        ],
+    full: [
+      'legpress', 'legcurl', 'chest',
+      'row', 'legext', 'bridge', 'calf', 'heel', 'walk'
+    ],
+    cardio: [
+      'walk', 'elliptical', 'stairs', 'bike', 'rowing'
+    ]
+  };
+
+  return plans[type].filter(allowed);
+}
+
+function makeItem(id) {
+  const item = EX[id];
+
+  return {
+    ...item,
+    entries: item.kind === 'cardio' ? [] : [
+      { reps: '', weight: '' },
+      { reps: '', weight: '' }
+    ],
+    ease: null,
+    pain: false,
+    skipped: false,
+    minutes: '',
+    level: '',
+    variation: id === 'push' ? 'Incline' : ''
+  };
+}
+
+function start(type) {
+  if (draft()) {
+    toast('Resume or discard the current workout first.');
+    return;
+  }
+
+  state.drafts[profile()] = {
+    id: globalThis.crypto?.randomUUID?.() ||
+      Date.now().toString() + '-' +
+      Math.random().toString(36).slice(2),
+    date: new Date().toISOString(),
+    type,
+    notes: '',
+    items: getPlan(type).map(makeItem)
+  };
+
+  save();
+  go('workout');
+}
+
+function discardDraft() {
+  if (!confirm('Discard the unfinished workout?')) return;
+
+  state.drafts[profile()] = null;
+  save();
+  go('home');
+}
+
+function recommendation(item) {
+  let previous;
+
+  for (const workout of logs()) {
+    previous = workout.items.find(i =>
+      i.id === item.id &&
+      (completed(i) || i.pain) &&
+      (i.id !== 'push' || i.variation === item.variation)
+    );
+
+    if (previous) break;
+  }
+
+  if (!previous) {
+    return item.kind === 'weight'
+      ? 'First session: select a comfortable weight. Leave 2–3 repetitions in reserve.'
+      : 'First session: start at a comfortable pace.';
+  }
+
+  if (previous.pain) {
+    return 'Pain was recorded last time. Do not increase resistance; skip painful movements and seek professional guidance.';
+  }
+
+  if (item.kind === 'cardio') {
+    return 'Previous session: ' + previous.minutes +
+      ' minutes. Repeat comfortably before increasing.';
+  }
+
+  const sets = previous.entries.filter(
+    entry => validSet(previous, entry)
+  );
+
+  if (!sets.length) return 'Choose a comfortable starting load.';
+
+  const reps = sets.map(entry => Number(entry.reps));
+
+  if (item.kind === 'body') {
+    return 'Previous reps: ' + reps.join(' / ') +
+      '. Repeat with controlled technique.';
+  }
+
+  const weights = sets.map(entry => Number(entry.weight));
+  const weight = Math.min(...weights);
+  const sameWeight = weights.every(w => w === weight);
+  const ease = previous.ease;
+
+  if (ease != null && ease <= 3) {
+    return 'Previous weight: ' + weight +
+      ' kg. Try a lighter, comfortable setting.';
+  }
+
+  if (
+    ease >= 8 &&
+    sameWeight &&
+    weight > 0 &&
+    sets.length === previous.entries.length &&
+    reps.every(r => r >= item.target)
+  ) {
+    return 'Suggested next weight: about ' +
+      Math.round(weight * 1.05 * 10) / 10 +
+      ' kg. Only increase if the smallest available step is no more than 10%; otherwise repeat ' +
+      weight + ' kg.';
+  }
+
+  return 'Recommended: repeat around ' + weight +
+    ' kg until all target repetitions feel comfortable.';
+}
+
+function historyRows(workouts) {
+  if (!workouts.length) {
+    return '<div class="card muted">No workouts logged yet.</div>';
+  }
+
+  return workouts.map(w => {
+    const s = summary(w);
+
+    return '<button class="history" onclick="openHistory(\\'' +
+      safe(w.id) + '\\')">' +
+      '<strong>' + TYPES[w.type] + '</strong><br>' +
+      '<small>' + dateLabel(w.date) + ' · ' +
+      s.count + ' exercises · ' + s.sets + ' sets · ' +
+      s.mins + ' min cardio</small></button>';
+  }).join('');
+}
+
+function cloudBanner() {
+  const p = profile();
+
+  return '<div class="card"><div class="row">' +
+    '<small id="syncStatus">' +
+    safe(status[p] || (
+      connections[p].key
+        ? 'Cloud connection saved'
+        : 'Local mode — connect Google Sheets in Settings'
+    )) +
+    '</small><button class="secondary" onclick="sync(profile())">' +
+    'Sync now</button></div></div>';
+}
+
+function home() {
+  const monday = new Date();
+
+  monday.setHours(0, 0, 0, 0);
+  monday.setDate(monday.getDate() -
+    (monday.getDay() + 6) % 7);
+
+  const weekly = logs().filter(w =>
+    new Date(w.date) >= monday
+  ).length;
+
+  const minutes = logs().reduce(
+    (n, w) => n + summary(w).mins, 0
+  );
+
+  return '<section class="hero">' +
+    '<small style="color:#d8e4d9">YOUR WORKOUT JOURNAL</small>' +
+    '<h1>Let’s move, ' + profile() + '.</h1>' +
+    '<p>Build strength at your own pace.</p>' +
+    '<button class="primary" onclick="go(\\'new\\')">＋ New Workout</button>' +
+    '</section>' +
+    '<div class="stats">' +
+    '<div class="stat"><strong>' + weekly +
+    '/3</strong><small>This week</small></div>' +
+    '<div class="stat"><strong>' + logs().length +
+    '</strong><small>Workouts</small></div>' +
+    '<div class="stat"><strong>' + minutes +
+    '</strong><small>Cardio min</small></div></div>' +
+    cloudBanner() +
+    (draft()
+      ? '<div class="card"><strong>Workout in progress</strong>' +
+        '<div class="row"><button class="secondary" onclick="go(\\'workout\\')">Resume Workout</button></div></div>'
+      : '') +
+    '<h2>Past Workouts</h2>' +
+    historyRows(logs().slice(0, 3)) +
+    '<button class="plain" onclick="go(\\'history\\')">View All Workouts</button>';
+}
+
+function newWorkout() {
+  if (draft()) {
+    return '<h1>New Workout</h1>' +
+      '<div class="card"><strong>You have an unfinished workout.</strong>' +
+      '<div class="row">' +
+      '<button class="secondary" onclick="go(\\'workout\\')">Resume</button>' +
+      '<button class="danger" onclick="discardDraft()">Discard</button>' +
+      '</div></div>';
+  }
+
+  const descriptions = {
+    lower: 'Legs, glutes and balance',
+    upper: 'Arms, back and chest',
+    full: 'Whole-body strength',
+    cardio: 'Walking and cardio equipment'
+  };
+
+  return '<h1>New Workout</h1><div class="grid">' +
+    Object.keys(TYPES).map(type =>
+      '<button class="choice" onclick="start(\\'' +
+      type + '\\')"><strong>' + TYPES[type] +
+      '</strong><small>' + descriptions[type] +
+      '</small><p>Start →</p></button>'
+    ).join('') + '</div>';
+}
+
+function updateItem(index, key, value) {
+  draft().items[index][key] = value;
+  save();
+
+  if (['ease', 'skipped', 'pain', 'variation'].includes(key)) {
+    render();
+  } else {
+    updateProgress();
+  }
+}
+
+function updateSet(i, j, key, value) {
+  draft().items[i].entries[j][key] = value;
+  save();
+  updateProgress();
+}
+
+function changeSets(i, delta) {
+  const entries = draft().items[i].entries;
+
+  if (delta > 0 && entries.length < 5) {
+    entries.push({ reps: '', weight: '' });
+  }
+
+  if (delta < 0 && entries.length > 1) {
+    const last = entries[entries.length - 1];
+
+    if (
+      (filled(last.reps) || filled(last.weight)) &&
+      !confirm('Remove the last set and its data?')
+    ) return;
+
+    entries.pop();
+  }
+
+  save();
+  render();
+}
+
+function exerciseCard(item, i) {
+  const disabled = item.skipped ? 'disabled' : '';
+
+  let html =
+    '<div class="card ' + (item.skipped ? 'skipped' : '') + '">' +
+    '<h3>' + safe(item.name) + '</h3>' +
+    '<small>' + (
+      item.kind === 'cardio'
+        ? 'Suggested ' + item.mins + ' minutes'
+        : item.entries.length + ' sets · ' + item.target + ' reps'
+    ) + '</small>' +
+    '<div class="recommendation">' +
+    safe(recommendation(item)) + '</div>';
+
+  if (item.kind === 'cardio') {
+    html += '<label>Minutes</label>' +
+      '<input type="number" min="0" max="600" value="' +
+      safe(item.minutes) + '" placeholder="Minutes" ' +
+      disabled + ' oninput="updateItem(' + i +
+      ',\\'minutes\\',this.value)">' +
+      '<label>Speed / level (optional)</label>' +
+      '<input value="' + safe(item.level) +
+      '" placeholder="e.g. Level 3" ' + disabled +
+      ' oninput="updateItem(' + i + ',\\'level\\',this.value)">';
+  } else {
+    if (item.id === 'push') {
+      const variations = [
+        'Wall', 'High Incline', 'Incline',
+        'Knee', 'Slow Lowering on Toes',
+        'Hand-release on Toes', 'Full on Toes'
+      ];
+
+      html += '<label>Push-up variation</label>' +
+        '<select ' + disabled + ' onchange="updateItem(' + i +
+        ',\\'variation\\',this.value)">' +
+        variations.map(v =>
+          '<option ' + (v === item.variation ? 'selected' : '') +
+          '>' + v + '</option>'
+        ).join('') + '</select>';
+    }
+
+    html += '<div class="set-row">' +
+      '<small>Set</small><small>Reps</small><small>' +
+      (item.kind === 'weight' ? 'Weight (kg)' : 'Resistance') +
+      '</small></div>';
+
+    item.entries.forEach((entry, j) => {
+      html += '<div class="set-row"><strong>' + (j + 1) +
+        '</strong><input type="number" min="1" max="200" ' +
+        disabled + ' value="' + safe(entry.reps) +
+        '" placeholder="' + item.target +
+        '" oninput="updateSet(' + i + ',' + j +
+        ',\\'reps\\',this.value)">' +
+        (
+          item.kind === 'weight'
+            ? '<input type="number" min="0" max="500" step="0.1" ' +
+              disabled + ' value="' + safe(entry.weight) +
+              '" placeholder="kg" oninput="updateSet(' +
+              i + ',' + j + ',\\'weight\\',this.value)">'
+            : '<small>Bodyweight</small>'
+        ) + '</div>';
+    });
+
+    html += '<div class="row">' +
+      '<button class="plain" ' + disabled +
+      ' onclick="changeSets(' + i + ',-1)">− Set</button>' +
+      '<button class="secondary" ' + disabled +
+      ' onclick="changeSets(' + i + ',1)">＋ Set</button></div>';
+  }
+
+  html += '<label>How easy was it? ' +
+    (item.ease ?? '—') + '/10</label><div class="rating">';
+
+  for (let n = 1; n <= 10; n++) {
+    html += '<button ' + disabled +
+      ' class="' + (item.ease === n ? 'selected' : '') +
+      '" onclick="updateItem(' + i + ',\\'ease\\',' + n +
+      ')">' + n + '</button>';
+  }
+
+  html += '</div><div class="rating-label">' +
+    '<span>Very hard</span><span>Very easy</span></div>' +
+    '<div class="row"><label><input type="checkbox" ' +
+    (item.pain ? 'checked' : '') + ' ' + disabled +
+    ' onchange="updateItem(' + i + ',\\'pain\\',this.checked)">' +
+    ' Pain or discomfort</label>' +
+    '<button class="plain" onclick="updateItem(' +
+    i + ',\\'skipped\\',' + !item.skipped + ')">' +
+    (item.skipped ? 'Restore' : 'Skip') + '</button></div>';
+
+  if (item.pain) {
+    html += '<div class="notice">Stop this movement if it causes pain. Do not increase resistance until reviewed.</div>';
+  }
+
+  return html + '</div>';
+}
+
+function addExercise() {
+  const id = $('extra').value;
+
+  if (!EX[id] || !allowed(id)) return;
+
+  if (draft().items.some(item => item.id === id)) return;
+
+  draft().items.push(makeItem(id));
+  save();
+  render();
+}
+
+function updateProgress() {
+  const workout = draft();
+
+  if (!workout || !$('progressText')) return;
+
+  const n = workout.items.filter(
+    i => completed(i) || i.skipped
+  ).length;
+
+  $('progressText').textContent =
+    n + ' of ' + workout.items.length + ' reviewed';
+
+  $('progressBar').style.width =
+    (100 * n / workout.items.length) + '%';
+}
+
+function workoutPage() {
+  const w = draft();
+
+  if (!w) return newWorkout();
+
+  const n = w.items.filter(
+    i => completed(i) || i.skipped
+  ).length;
+
+  const extras = Object.values(EX).filter(item =>
+    allowed(item.id) &&
+    !w.items.some(i => i.id === item.id) &&
+    (w.type !== 'cardio' || item.kind === 'cardio')
+  );
+
+  return '<div class="row"><h1>' + TYPES[w.type] + '</h1>' +
+    '<button class="plain" onclick="go(\\'home\\')">Save & Exit</button></div>' +
+    '<small id="progressText">' + n + ' of ' +
+    w.items.length + ' reviewed</small>' +
+    '<div class="progress"><div id="progressBar" style="width:' +
+    100 * n / w.items.length + '%"></div></div>' +
+
+    (
+      profile() === 'Peta' && w.type === 'upper'
+        ? '<div class="notice">Shoulder-friendly plan: upper-body movements are only included after being individually cleared in Settings.</div>'
+        : ''
+    ) +
+
+    (
+      w.type === 'cardio'
+        ? '<p class="muted">Choose any machines you wish to use. Skip the others.</p>'
+        : '<p class="muted">Warm up with 5–10 minutes of comfortable movement. Skip any exercise you do not complete.</p>'
+    ) +
+
+    w.items.map(exerciseCard).join('') +
+
+    (
+      extras.length
+        ? '<div class="card"><label>Add Exercise</label>' +
+          '<select id="extra">' +
+          extras.map(i =>
+            '<option value="' + i.id + '">' +
+            safe(i.name) + '</option>'
+          ).join('') +
+          '</select><button class="secondary" onclick="addExercise()">Add Exercise</button></div>'
+        : ''
+    ) +
+
+    '<div class="card"><label>Workout Notes</label>' +
+    '<textarea oninput="draft().notes=this.value;save()">' +
+    safe(w.notes) + '</textarea></div>' +
+    '<button class="primary" onclick="finish()">Finish Workout</button>' +
+    '<div class="row"><button class="danger" onclick="discardDraft()">Discard Workout</button></div>';
+}
+
+function finish() {
+  const w = draft();
+
+  if (!w.items.some(completed)) {
+    toast('Log at least one set or cardio duration.');
+    return;
+  }
+
+  const invalid = w.items.some(item => {
+    if (item.skipped) return false;
+
+    if (item.kind === 'cardio') {
+      return item.minutes !== '' &&
+        (!filled(item.minutes) ||
+          Number(item.minutes) <= 0 ||
+          Number(item.minutes) > 600);
+    }
+
+    return item.entries.some(entry =>
+      (
+        filled(entry.reps) ||
+        (item.kind === 'weight' && filled(entry.weight))
+      ) &&
+      !validSet(item, entry)
+    );
+  });
+
+  if (invalid) {
+    toast('Please check incomplete or invalid set entries.');
+    return;
+  }
+
+  if (
+    w.items.some(i => completed(i) && i.ease == null) &&
+    !confirm('Some completed exercises have no ease rating. Save anyway?')
+  ) return;
+
+  w.finished = new Date().toISOString();
+
+  logs().unshift(w);
+  state.drafts[profile()] = null;
+
+  save();
+
+  currentId = w.id;
+  go('detail');
+
+  toast('Workout saved locally.');
+  sync(profile());
+}
+
+function historyPage() {
+  return '<h1>Past Workouts</h1>' +
+    cloudBanner() + historyRows(logs());
+}
+
+function openHistory(id) {
+  currentId = id;
+  go('detail');
+}
+
+function detailPage() {
+  const w = logs().find(x => x.id === currentId);
+
+  if (!w) return historyPage();
+
+  return '<h1>' + TYPES[w.type] + '</h1>' +
+    '<p>' + dateLabel(w.date) + '</p>' +
+    cloudBanner() +
+
+    w.items.filter(completed).map(item =>
+      '<div class="card"><h3>' + safe(item.name) + '</h3>' +
+      (
+        item.kind === 'cardio'
+          ? safe(item.minutes) + ' minutes' +
+            (item.level ? ' · ' + safe(item.level) : '')
+          : item.entries
+            .filter(e => validSet(item, e))
+            .map(e =>
+              safe(e.reps) + ' reps' +
+              (item.kind === 'weight'
+                ? ' × ' + safe(e.weight) + ' kg' : '')
+            ).join('<br>')
+      ) +
+      '<p class="muted">Ease: ' + (item.ease ?? 'Not rated') +
+      '/10' + (item.pain ? ' · Pain recorded' : '') +
+      '</p></div>'
+    ).join('') +
+
+    (w.notes
+      ? '<div class="card"><h3>Notes</h3>' +
+        safe(w.notes) + '</div>'
+      : '') +
+
+    '<button class="danger" onclick="deleteWorkout()">Delete Workout</button>';
+}
+
+function deleteWorkout() {
+  if (!confirm('Delete this workout locally and from cloud history?')) return;
+
+  const p = profile();
+
+  state.deleted[p] = [
+    ...new Set([...state.deleted[p], currentId])
+  ];
+
+  state.logs[p] = state.logs[p].filter(
+    w => w.id !== currentId
+  );
+
+  save();
+  go('history');
+  sync(p);
+}
+
+function changeClearance(id, checked) {
+  if (draft()) {
+    toast('Finish or discard the current workout first.');
+    render();
+    return;
+  }
+
+  const p = profile();
+
+  state.cleared[p] = checked
+    ? [...new Set([...state.cleared[p], id])]
+    : state.cleared[p].filter(x => x !== id);
+
+  save();
+}
+
+function hostedByScript() {
+  return typeof google !== 'undefined' &&
+    !!google.script?.run;
+}
+
+function settingsPage() {
+  const p = profile();
+  const c = connections[p];
+
+  return '<h1>Settings</h1>' +
+    '<div class="card"><h3>Google Sheets Connection</h3>' +
+    '<p class="muted">Set up the private connection once on this device.</p>' +
+
+    (hostedByScript()
+      ? ''
+      : '<label>Apps Script Web App URL</label>' +
+        '<input id="apiUrl" type="url" value="' +
+        safe(c.url) + '" placeholder="https://script.google.com/macros/s/.../exec">') +
+
+    '<label>Private Access Key</label>' +
+    '<input id="accessKey" type="password" autocomplete="off" value="' +
+    safe(c.key) + '" placeholder="Paste the 64-character access key">' +
+    '<button class="primary" onclick="connect()">Connect & Sync</button>' +
+    '<div class="row"><button class="plain" onclick="disconnect()">Disconnect</button></div>' +
+    '<p id="syncStatus" class="muted">' +
+    safe(status[p] || (c.key ? 'Connection saved' : 'Not connected')) +
+    '</p></div>' +
+
+    (
+      p === 'Peta'
+        ? '<div class="card"><h3>Shoulder-Friendly Exercises</h3>' +
+          '<p class="muted">Enable a movement only after individual clearance from a treating health professional.</p>' +
+          ['chest', 'row', 'bicep', 'tricep'].map(id =>
+            '<div class="row"><label><input type="checkbox" ' +
+            (state.cleared.Peta.includes(id) ? 'checked' : '') +
+            ' onchange="changeClearance(\\'' + id +
+            '\\',this.checked)">' + EX[id].name + '</label></div>'
+          ).join('') + '</div>'
+        : ''
+    ) +
+
+    '<div class="card"><h3>Data Backup</h3>' +
+    '<p class="muted">Completed workouts sync to Google Sheets when connected. Drafts remain on this device. Local histories and remembered keys are accessible to anyone using the device.</p>' +
+    '<button class="secondary" onclick="exportBackup()">Export Backup</button>' +
+    '</div>';
+}
+
+function connect() {
+  const p = profile();
+
+  if (busy[p]) {
+    toast('Wait for the current sync.');
+    return;
+  }
+
+  const url = hostedByScript()
+    ? '' : $('apiUrl').value.trim();
+
+  const key = $('accessKey').value.trim();
+
+  if (
+    !hostedByScript() &&
+    !/^https:\\/\\/script\\.google\\.com\\/macros\\/s\\/[A-Za-z0-9_-]+\\/exec$/.test(url)
+  ) {
+    toast('Enter the full Web App URL ending in /exec.');
+    return;
+  }
+
+  if (!/^[a-f0-9]{64}$/.test(key)) {
+    toast('Enter the full 64-character access key.');
+    return;
+  }
+
+  connections[p] = { url, key, known: [] };
+
+  saveConnections();
+  sync(p);
+}
+
+function disconnect() {
+  const p = profile();
+
+  if (busy[p]) {
+    toast('Wait for the current sync.');
+    return;
+  }
+
+  if (!confirm('Disconnect the cloud connection? Local workouts will remain.')) {
+    return;
+  }
+
+  connections[p] = emptyConnection();
+  status[p] = 'Disconnected — local storage only';
+
+  saveConnections();
+  render();
+}
+
+function setStatus(p, message) {
+  status[p] = message;
+
+  if (profile() === p && $('syncStatus')) {
+    $('syncStatus').textContent = message;
+  }
+}
+
+function callServer(c, payload) {
+  if (hostedByScript()) {
+    return new Promise((resolve, reject) => {
+      google.script.run
+        .withSuccessHandler(resolve)
+        .withFailureHandler(reject)
+        .syncFromApp(payload);
+    });
+  }
+
+  return fetch(c.url, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'text/plain;charset=UTF-8'
+    },
+    credentials: 'omit',
+    redirect: 'follow',
+    body: JSON.stringify(payload)
+  }).then(response => {
+    if (!response.ok) {
+      throw new Error('Connection failed');
+    }
+
+    return response.json();
+  });
+}
+
+async function sync(p) {
+  const c = connections[p];
+
+  if (!c.key || (!hostedByScript() && !c.url)) {
+    setStatus(p, 'Local mode — connect in Settings.');
+    return;
+  }
+
+  if (busy[p]) return;
+
+  busy[p] = true;
+
+  setStatus(p, 'Synchronising...');
+
+  const known = new Set(c.known || []);
+  const deleted = new Set(state.deleted[p]);
+
+  const unsent = state.logs[p].filter(w =>
+    !known.has(w.id) && !deleted.has(w.id)
+  ).slice(0, 100);
+
+  try {
+    const result = await callServer(c, {
+      profile: p,
+      key: c.key,
+      workouts: unsent,
+      deleted: state.deleted[p]
+    });
+
+    if (!result.ok) {
+      throw new Error(result.error || 'Sync failed');
+    }
+
+    if (
+      !Array.isArray(result.workouts) ||
+      !Array.isArray(result.deleted)
+    ) {
+      throw new Error('Unexpected server response');
+    }
+
+    const removed = new Set([
+      ...result.deleted,
+      ...state.deleted[p]
+    ]);
+
+    const merged = new Map();
+
+    state.logs[p].forEach(w => {
+      if (!removed.has(w.id)) merged.set(w.id, w);
+    });
+
+    result.workouts.forEach(w => {
+      if (!removed.has(w.id)) merged.set(w.id, w);
+    });
+
+    state.logs[p] = [...merged.values()].sort(
+      (a, b) => new Date(b.date) - new Date(a.date)
+    );
+
+    c.known = result.workouts.map(w => w.id);
+    state.deleted[p] = [...removed];
+
+    save();
+    saveConnections();
+
+    const remaining = state.logs[p].some(
+      w => !c.known.includes(w.id)
+    );
+
+    setStatus(p, remaining
+      ? 'More records pending — tap Sync now'
+      : 'Synced successfully');
+
+    if (
+      profile() === p &&
+      ['home', 'history', 'detail'].includes(page)
+    ) {
+      render();
+    }
+
+  } catch (error) {
+    setStatus(p,
+      'Sync failed. Local workouts are retained. ' + error.message
+    );
+
+    toast('Sync failed. Check connection in Settings.');
+  } finally {
+    busy[p] = false;
+  }
+}
+
+function exportBackup() {
+  const file = new Blob(
+    [JSON.stringify(state, null, 2)],
+    { type: 'application/json' }
+  );
+
+  const url = URL.createObjectURL(file);
+  const link = document.createElement('a');
+
+  link.href = url;
+  link.download = 'fisher-fitness-backup.json';
+  link.click();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function render() {
+  $('profiles').innerHTML = USERS.map(name =>
+    '<button class="' +
+    (profile() === name ? 'active' : '') +
+    '" onclick="chooseProfile(\\'' + name + '\\')">' +
+    name + '</button>'
+  ).join('');
+
+  const pages = {
+    home,
+    new: newWorkout,
+    workout: workoutPage,
+    history: historyPage,
+    detail: detailPage,
+    settings: settingsPage
+  };
+
+  $('main').innerHTML = (pages[page] || home)();
+}
+
+render();
+sync(profile());
+
+window.addEventListener('online', () => {
+  sync(profile());
+});
+</script>
+
+</body>
+</html>

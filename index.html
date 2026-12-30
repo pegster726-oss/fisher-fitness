@@ -3,451 +3,558 @@
 <html lang="en-AU">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport"
-      content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#203e34">
 <title>Fisher Fitness</title>
 
 <style>
 :root {
-  --green: #265b48;
-  --dark: #203e34;
-  --cream: #f6f3ec;
-  --ochre: #c3823c;
-  --muted: #687770;
-  --border: #e1e5dc;
+  --green:#265b48;
+  --dark:#203e34;
+  --cream:#f6f3ec;
+  --muted:#687770;
+  --line:#dfe5dc;
 }
-* { box-sizing: border-box; }
+
+* {
+  box-sizing:border-box;
+}
+
 body {
-  margin: 0;
-  background: var(--cream);
-  color: #20352b;
-  font-family: Arial, sans-serif;
-  font-size: 16px;
-  padding-bottom: 90px;
+  margin:0;
+  background:var(--cream);
+  color:var(--dark);
+  font:16px Arial,sans-serif;
+  padding-bottom:95px;
 }
-button, input, select, textarea {
-  font: inherit;
+
+button,input,select,textarea {
+  font:inherit;
 }
+
 button {
-  cursor: pointer;
-  border: none;
-  border-radius: 12px;
-  padding: 13px 16px;
-  font-weight: bold;
+  cursor:pointer;
+  border:0;
+  border-radius:12px;
+  padding:12px 15px;
+  font-weight:bold;
 }
-button:disabled { opacity: .5; }
+
+button:disabled {
+  opacity:.5;
+}
+
 .primary {
-  background: var(--green);
-  color: white;
-  width: 100%;
+  background:var(--green);
+  color:white;
 }
+
 .secondary {
-  background: #deebe0;
-  color: var(--green);
+  background:#dce9df;
+  color:var(--green);
 }
-.danger {
-  background: #f7e4df;
-  color: #963d32;
-}
+
 .plain {
-  background: white;
-  border: 1px solid var(--border);
-  color: var(--dark);
+  background:white;
+  color:var(--dark);
+  border:1px solid var(--line);
 }
-.container {
-  max-width: 780px;
-  margin: auto;
-  padding: 15px;
+
+.danger {
+  background:#f8e4dc;
+  color:#963d32;
 }
+
+.wide {
+  width:100%;
+}
+
+.wrap {
+  max-width:810px;
+  margin:auto;
+  padding:16px;
+}
+
 header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin: 6px 0 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin:5px 0 20px;
 }
+
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: bold;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-weight:800;
+  letter-spacing:1px;
 }
+
 .brand img {
-  width: 48px;
-  height: 48px;
-  object-fit: contain;
+  width:46px;
+  height:46px;
+  object-fit:contain;
 }
+
 .profiles {
-  display: flex;
-  background: #e4e7de;
-  border-radius: 30px;
-  padding: 3px;
+  display:flex;
+  gap:3px;
+  background:#e5e7df;
+  border-radius:30px;
+  padding:3px;
 }
+
 .profiles button {
-  background: transparent;
-  padding: 9px 12px;
-  border-radius: 30px;
-  color: var(--muted);
+  background:transparent;
+  color:var(--muted);
+  border-radius:30px;
+  padding:9px 13px;
 }
+
 .profiles .active {
-  background: white;
-  color: var(--green);
+  background:white;
+  color:var(--green);
 }
+
 .hero {
-  background: var(--dark);
-  color: white;
-  padding: 28px 22px;
-  border-radius: 24px;
+  background:var(--dark);
+  color:white;
+  border-radius:24px;
+  padding:26px 22px;
 }
-.hero p { color: #d8e4d9; }
+
+.hero p {
+  color:#dae6db;
+}
+
 .hero button {
-  background: #d8edbd;
-  color: var(--dark);
+  background:#d7eebc;
+  color:var(--dark);
 }
+
 h1 {
-  margin: 8px 0 16px;
-  font-size: 29px;
+  font-size:29px;
+  margin:8px 0 15px;
+  letter-spacing:-.8px;
 }
-h2 { font-size: 22px; }
-h3 { margin: 0 0 6px; }
-p { line-height: 1.5; }
-small, .muted { color: var(--muted); }
+
+h2 {
+  font-size:22px;
+  margin:24px 0 10px;
+}
+
+h3 {
+  margin:0 0 7px;
+  font-size:19px;
+}
+
+p {
+  line-height:1.5;
+}
+
+small,.muted {
+  color:var(--muted);
+}
+
 .card {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 18px;
-  margin: 12px 0;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:18px;
+  margin:12px 0;
+  padding:17px;
 }
+
 .grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
 }
+
 .choice {
-  background: white;
-  border: 1px solid var(--border);
-  color: var(--dark);
-  min-height: 135px;
-  text-align: left;
-  border-radius: 18px;
+  background:white;
+  color:var(--dark);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:18px;
+  text-align:left;
+  min-height:140px;
 }
+
 .choice strong {
-  display: block;
-  font-size: 17px;
-  margin: 10px 0;
+  display:block;
+  font-size:19px;
+  margin:8px 0;
 }
+
+.choice span {
+  font-size:23px;
+  color:var(--green);
+}
+
 .stats {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 8px;
-  margin: 15px 0;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin:15px 0;
 }
+
 .stat {
-  background: white;
-  border-radius: 14px;
-  padding: 13px 10px;
+  padding:13px 10px;
+  background:white;
+  border-radius:14px;
 }
+
 .stat strong {
-  display: block;
-  font-size: 24px;
-  color: var(--green);
+  display:block;
+  font-size:25px;
 }
-label {
-  font-size: 14px;
-  font-weight: bold;
-}
-input:not([type=checkbox]), select, textarea {
-  width: 100%;
-  min-width: 0;
-  padding: 12px;
-  margin: 5px 0 12px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: #f7f8f4;
-  color: var(--dark);
-}
-.set-row {
-  display: grid;
-  grid-template-columns: 40px 1fr 1fr;
-  align-items: center;
-  gap: 10px;
-}
-.set-row input { margin: 5px 0; }
-.rating {
-  display: grid;
-  grid-template-columns: repeat(10,1fr);
-  gap: 3px;
-  margin: 10px 0;
-}
-.rating button {
-  padding: 10px 0;
-  background: #edf0e9;
-  border-radius: 7px;
-  min-width: 0;
-  font-size: 14px;
-}
-.rating .selected {
-  background: var(--green);
-  color: white;
-}
-.rating-label {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-  color: var(--muted);
-}
+
 .row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  margin: 12px 0;
-  flex-wrap: wrap;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin:10px 0;
+  flex-wrap:wrap;
 }
+
+label {
+  font-size:14px;
+  font-weight:700;
+}
+
+input:not([type=checkbox]),select,textarea {
+  width:100%;
+  min-width:0;
+  border:1px solid var(--line);
+  background:#f7f8f4;
+  border-radius:10px;
+  padding:11px;
+  margin:6px 0 12px;
+  color:var(--dark);
+}
+
+textarea {
+  min-height:75px;
+  resize:vertical;
+}
+
+.setrow {
+  display:grid;
+  grid-template-columns:34px 1fr 1fr;
+  align-items:center;
+  gap:9px;
+}
+
+.setrow input {
+  margin:5px 0;
+}
+
+.rating {
+  display:grid;
+  grid-template-columns:repeat(10,1fr);
+  gap:3px;
+  margin:10px 0 4px;
+}
+
+.rating button {
+  background:#eef1ea;
+  color:var(--dark);
+  font-size:14px;
+  padding:11px 0;
+  border-radius:7px;
+}
+
+.rating button.selected {
+  background:var(--green);
+  color:white;
+}
+
+.scale {
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+  color:var(--muted);
+}
+
+.notice,.recommend {
+  padding:12px;
+  border-radius:12px;
+  font-size:14px;
+  line-height:1.45;
+  margin:12px 0;
+}
+
 .notice {
-  background: #fff2dd;
-  color: #765325;
-  border-radius: 12px;
-  padding: 12px;
-  margin: 10px 0;
+  background:#fff2dc;
+  color:#765525;
 }
-.recommendation {
-  background: #e8f0e5;
-  color: #265b48;
-  border-radius: 12px;
-  padding: 12px;
-  margin: 12px 0;
-  font-size: 14px;
-  line-height: 1.5;
+
+.recommend {
+  background:#eaf2e7;
+  color:var(--green);
 }
-.skipped { opacity: .55; }
-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: white;
-  border-top: 1px solid var(--border);
-  display: flex;
-  justify-content: space-around;
-  padding: 8px 5px calc(8px + env(safe-area-inset-bottom));
-  z-index: 99;
+
+.skipped {
+  opacity:.6;
 }
-nav button {
-  color: var(--green);
-  background: transparent;
-  padding: 9px;
-  font-size: 13px;
-}
-nav button span {
-  display: block;
-  font-size: 22px;
-}
+
 .history {
-  width: 100%;
-  text-align: left;
-  background: white;
-  color: var(--dark);
-  border: 1px solid var(--border);
-  margin: 6px 0;
-  padding: 17px;
+  width:100%;
+  text-align:left;
+  background:white;
+  color:var(--dark);
+  border:1px solid var(--line);
+  margin:6px 0;
+  padding:16px;
 }
+
 .progress {
-  background: #e0e5db;
-  height: 8px;
-  border-radius: 10px;
-  overflow: hidden;
-  margin: 12px 0;
+  height:8px;
+  border-radius:10px;
+  background:#dfe5dc;
+  overflow:hidden;
+  margin:10px 0 20px;
 }
+
 .progress div {
-  background: #66996f;
-  height: 100%;
+  height:100%;
+  background:#6b9b71;
 }
+
+.nav {
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  background:white;
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:space-around;
+  padding:8px 4px calc(8px + env(safe-area-inset-bottom));
+  z-index:10;
+}
+
+.nav button {
+  background:transparent;
+  color:var(--green);
+  font-size:12px;
+  padding:8px;
+}
+
+.nav span {
+  display:block;
+  font-size:23px;
+}
+
 #toast {
-  position: fixed;
-  bottom: 90px;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 12px 20px;
-  background: var(--dark);
-  color: white;
-  border-radius: 12px;
-  z-index: 100;
-  max-width: 90%;
-  display: none;
+  display:none;
+  position:fixed;
+  bottom:88px;
+  left:50%;
+  transform:translateX(-50%);
+  max-width:90%;
+  padding:12px 17px;
+  color:white;
+  background:var(--dark);
+  border-radius:12px;
+  z-index:20;
+}
+
+.sync {
+  font-size:13px;
+  color:var(--muted);
 }
 </style>
 </head>
 
 <body>
-<div class="container">
 
-<header>
-  <div class="brand">
-    <img src="fisher-logo.png"
-         alt="Fisher family logo"
-         onerror="this.style.display='none'">
-    <span>FISHER<br>FITNESS</span>
-  </div>
-  <div class="profiles" id="profiles"></div>
-</header>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <img src="fisher-logo.png"
+           alt="Fisher"
+           onerror="this.style.display='none'">
+      <div>FISHER<br>FITNESS</div>
+    </div>
+    <div class="profiles" id="profiles"></div>
+  </header>
 
-<main id="main"></main>
+  <main id="main"></main>
 </div>
 
-<nav>
-  <button onclick="go('home')">
+<nav class="nav">
+  <button data-go="home">
     <span>⌂</span>Home
   </button>
-  <button onclick="go('new')">
+  <button data-go="new">
     <span>＋</span>New Workout
   </button>
-  <button onclick="go('history')">
+  <button data-go="history">
     <span>◷</span>History
   </button>
-  <button onclick="go('settings')">
+  <button data-go="settings">
     <span>⚙</span>Settings
   </button>
 </nav>
 
-<div id="toast"></div>
+<div id="toast" role="status"></div>
 
 <script>
-const USERS = ['Ang', 'Peta'];
+'use strict';
+
+const USERS = ['Ang','Peta'];
 
 const TYPES = {
-  lower: 'Lower Body',
-  upper: 'Upper Body',
-  full: 'Full Body',
-  cardio: 'Cardio'
+  lower:'Lower Body',
+  upper:'Upper Body',
+  full:'Full Body',
+  cardio:'Cardio'
 };
 
-const machine = (id, name, target = 12) =>
-  ({ id, name, kind: 'weight', target });
+const DESC = {
+  lower:'Legs, glutes and balance',
+  upper:'Arms, back and chest',
+  full:'Whole-body strength',
+  cardio:'Walking and cardio machines'
+};
 
-const body = (id, name, target = 10) =>
-  ({ id, name, kind: 'body', target });
+const M = (id,name,target=12) =>
+  ({id,name,kind:'weight',target});
 
-const cardio = (id, name, mins = 10) =>
-  ({ id, name, kind: 'cardio', mins });
+const B = (id,name,target=10) =>
+  ({id,name,kind:'body',target});
+
+const C = (id,name,mins=10) =>
+  ({id,name,kind:'cardio',mins});
 
 const EX = {
-  legpress: machine('legpress', 'Leg Press'),
-  legcurl: machine('legcurl', 'Seated Leg Curl'),
-  legext: machine('legext', 'Leg Extension'),
-  hipabd: machine('hipabd', 'Hip Abduction'),
-  hipadd: machine('hipadd', 'Hip Adduction'),
-  chest: machine('chest', 'Chest Press', 10),
-  row: machine('row', 'Seated Row — Neutral Grip'),
-  lat: machine('lat', 'Lat Pulldown'),
-  shoulder: machine('shoulder', 'Shoulder Press', 10),
-  bicep: machine('bicep', 'Bicep Curl Machine'),
-  tricep: machine('tricep', 'Cable Tricep Pushdown'),
-  calf: body('calf', 'Supported Calf Raises', 12),
-  bridge: body('bridge', 'Glute Bridges', 12),
-  sit: body('sit', 'Sit-to-Stand', 10),
-  heel: body('heel', 'Supine Heel Taps', 10),
-  push: body('push', 'Push-up Progression', 8),
-  walk: cardio('walk', 'Treadmill Walk', 15),
-  elliptical: cardio('elliptical', 'Elliptical', 10),
-  stairs: cardio('stairs', 'StairMaster', 5),
-  rowing: cardio('rowing', 'Rowing Machine', 5),
-  bike: cardio('bike', 'Stationary Bike', 10)
+  legpress:M('legpress','Leg Press'),
+  legcurl:M('legcurl','Seated Leg Curl'),
+  legext:M('legext','Leg Extension'),
+  hipabd:M('hipabd','Hip Abduction'),
+  hipadd:M('hipadd','Hip Adduction'),
+  chest:M('chest','Chest Press',10),
+  row:M('row','Seated Row — Neutral Grip'),
+  lat:M('lat','Lat Pulldown'),
+  shoulder:M('shoulder','Shoulder Press',10),
+  bicep:M('bicep','Bicep Curl Machine'),
+  tricep:M('tricep','Cable Tricep Pushdown'),
+  calf:B('calf','Supported Calf Raises',12),
+  bridge:B('bridge','Glute Bridges',12),
+  sit:B('sit','Sit-to-Stand'),
+  heel:B('heel','Supine Heel Taps'),
+  push:B('push','Push-up Progression',8),
+  walk:C('walk','Treadmill Walk',15),
+  elliptical:C('elliptical','Elliptical'),
+  stairs:C('stairs','StairMaster',5),
+  rowing:C('rowing','Rowing Machine',5),
+  bike:C('bike','Stationary Bike')
 };
 
+const DATA = 'fisher-fitness-data';
+const CONNECTION = 'fisher-fitness-connection';
+
 const defaults = () => ({
-  profile: 'Ang',
-  logs: { Ang: [], Peta: [] },
-  drafts: { Ang: null, Peta: null },
-  cleared: { Ang: [], Peta: [] },
-  deleted: { Ang: [], Peta: [] }
+  profile:'Ang',
+  logs:{Ang:[],Peta:[]},
+  drafts:{Ang:null,Peta:null},
+  cleared:{Ang:[],Peta:[]},
+  deleted:{Ang:[],Peta:[]}
+});
+
+const emptyConnection = () => ({
+  url:'',
+  key:'',
+  known:[]
 });
 
 let state = defaults();
 
-try {
-  const stored = JSON.parse(
-    localStorage.getItem('fisher-fitness-data') || 'null'
-  );
-
-  if (
-    stored &&
-    USERS.includes(stored.profile) &&
-    USERS.every(p =>
-      Array.isArray(stored.logs?.[p]) &&
-      Array.isArray(stored.deleted?.[p]) &&
-      Array.isArray(stored.cleared?.[p])
-    ) &&
-    stored.drafts
-  ) {
-    state = stored;
-  }
-} catch (error) {}
-
-const emptyConnection = () => ({
-  url: '',
-  key: '',
-  known: []
-});
-
 let connections = {
-  Ang: emptyConnection(),
-  Peta: emptyConnection()
+  Ang:emptyConnection(),
+  Peta:emptyConnection()
 };
 
-try {
-  const stored = JSON.parse(
-    localStorage.getItem('fisher-fitness-connection') || 'null'
-  );
-
-  if (stored) {
-    USERS.forEach(p => {
-      if (stored[p]) {
-        connections[p] = {
-          ...emptyConnection(),
-          ...stored[p]
-        };
-      }
-    });
+function read(key) {
+  try {
+    return JSON.parse(localStorage.getItem(key)||'null');
+  } catch(e) {
+    return null;
   }
-} catch (error) {}
+}
 
-let page = 'home';
-let currentId = null;
-let busy = { Ang: false, Peta: false };
-let status = { Ang: '', Peta: '' };
+const stored = read(DATA);
+
+if(
+  stored &&
+  USERS.includes(stored.profile) &&
+  USERS.every(p =>
+    Array.isArray(stored.logs?.[p]) &&
+    Array.isArray(stored.cleared?.[p]) &&
+    Array.isArray(stored.deleted?.[p])
+  ) &&
+  stored.drafts
+) {
+  state=stored;
+}
+
+const savedConnection=read(CONNECTION);
+
+if(savedConnection) {
+  for(const p of USERS) {
+    if(savedConnection[p]) {
+      connections[p]={
+        ...emptyConnection(),
+        ...savedConnection[p]
+      };
+    }
+  }
+}
+
+let page='home';
+let currentId=null;
 let timer;
 
-const $ = id => document.getElementById(id);
-const profile = () => state.profile;
-const logs = () => state.logs[profile()];
-const draft = () => state.drafts[profile()];
+const busy={Ang:false,Peta:false};
+const status={Ang:'',Peta:''};
 
-function safe(value) {
-  return String(value ?? '').replace(
-    /[&<>"']/g,
-    c => ({
-      '&': '&amp;',
-      '<': '&lt;',
-      '>': '&gt;',
-      '"': '&quot;',
-      "'": '&#39;'
-    })[c]
+const $=id=>document.getElementById(id);
+const profile=()=>state.profile;
+const logs=()=>state.logs[profile()];
+const draft=()=>state.drafts[profile()];
+
+const esc=value=>String(value??'').replace(
+  /[&<>"']/g,
+  c=>({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c])
+);
+
+function toast(message) {
+  $('toast').textContent=message;
+  $('toast').style.display='block';
+
+  clearTimeout(timer);
+
+  timer=setTimeout(
+    ()=>$('toast').style.display='none',
+    3000
   );
 }
 
 function save() {
   try {
-    localStorage.setItem(
-      'fisher-fitness-data',
-      JSON.stringify(state)
-    );
-
+    localStorage.setItem(DATA,JSON.stringify(state));
     return true;
-  } catch (error) {
-    toast('Storage unavailable. Keep this page open.');
+  } catch(e) {
+    toast('Device storage unavailable. Export a backup.');
     return false;
   }
 }
@@ -455,106 +562,92 @@ function save() {
 function saveConnections() {
   try {
     localStorage.setItem(
-      'fisher-fitness-connection',
+      CONNECTION,
       JSON.stringify(connections)
     );
-  } catch (error) {
+  } catch(e) {
     toast('Connection could not be remembered.');
   }
 }
 
-function toast(message) {
-  $('toast').textContent = message;
-  $('toast').style.display = 'block';
-
-  clearTimeout(timer);
-
-  timer = setTimeout(() => {
-    $('toast').style.display = 'none';
-  }, 3000);
+function go(next) {
+  page=next;
+  render();
+  window.scrollTo(0,0);
 }
 
-function chooseProfile(name) {
-  if (!USERS.includes(name)) return;
+function chooseProfile(p) {
+  if(!USERS.includes(p))return;
 
-  state.profile = name;
+  state.profile=p;
   save();
   go('home');
-  sync(name);
+  sync(p);
 }
 
-function go(next) {
-  page = next;
-  render();
-  window.scrollTo(0, 0);
-}
-
-function dateLabel(date) {
-  return new Date(date).toLocaleDateString('en-AU', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric'
+function dateLabel(d) {
+  return new Date(d).toLocaleDateString('en-AU',{
+    day:'numeric',
+    month:'short',
+    year:'numeric'
   });
 }
 
-function filled(value) {
-  return value !== '' &&
-    value != null &&
-    Number.isFinite(Number(value));
+function filled(v) {
+  return v!=='' &&
+    v!=null &&
+    Number.isFinite(Number(v));
 }
 
-function validSet(item, entry) {
-  return filled(entry.reps) &&
-    Number.isInteger(Number(entry.reps)) &&
-    Number(entry.reps) > 0 &&
-    Number(entry.reps) <= 200 &&
+function validSet(i,e) {
+  return filled(e.reps) &&
+    Number.isInteger(Number(e.reps)) &&
+    +e.reps>0 &&
+    +e.reps<=200 &&
     (
-      item.kind === 'body' ||
+      i.kind==='body' ||
       (
-        filled(entry.weight) &&
-        Number(entry.weight) >= 0 &&
-        Number(entry.weight) <= 500
+        filled(e.weight) &&
+        +e.weight>=0 &&
+        +e.weight<=500
       )
     );
 }
 
-function completed(item) {
-  if (item.skipped) return false;
-
-  if (item.kind === 'cardio') {
-    return Number(item.minutes) > 0 &&
-      Number(item.minutes) <= 600;
-  }
-
-  return item.entries.some(
-    entry => validSet(item, entry)
-  );
+function completed(i) {
+  return !i.skipped &&
+    (
+      i.kind==='cardio'
+      ? filled(i.minutes) &&
+        +i.minutes>0 &&
+        +i.minutes<=600
+      : i.entries.some(e=>validSet(i,e))
+    );
 }
 
-function summary(workout) {
-  const items = workout.items.filter(completed);
+function summary(w) {
+  const a=w.items.filter(completed);
 
   return {
-    count: items.length,
-    sets: items
-      .filter(i => i.kind !== 'cardio')
-      .reduce((n, i) => n + i.entries.filter(
-        e => validSet(i, e)
-      ).length, 0),
-    mins: items
-      .filter(i => i.kind === 'cardio')
-      .reduce((n, i) => n + Number(i.minutes), 0)
+    count:a.length,
+    sets:a.filter(i=>i.kind!=='cardio')
+      .reduce((n,i)=>
+        n+i.entries.filter(e=>validSet(i,e)).length,0),
+    mins:a.filter(i=>i.kind==='cardio')
+      .reduce((n,i)=>n+Number(i.minutes),0)
   };
 }
 
 function allowed(id) {
-  if (profile() === 'Ang') return true;
+  if(profile()==='Ang')return true;
 
-  if (['shoulder', 'lat', 'push', 'rowing'].includes(id)) {
-    return false;
-  }
+  if(
+    ['shoulder','lat','push','rowing'].includes(id)
+  )return false;
 
-  if (['chest', 'row', 'bicep', 'tricep'].includes(id)) {
+  if(
+    ['chest','row','bicep','tricep'].includes(id)
+  ) {
     return state.cleared.Peta.includes(id);
   }
 
@@ -562,26 +655,26 @@ function allowed(id) {
 }
 
 function getPlan(type) {
-  const plans = {
-    lower: [
-      'legpress', 'legcurl', 'legext',
-      'hipabd', 'hipadd', 'calf', 'sit', 'walk'
+  const plans={
+    lower:[
+      'legpress','legcurl','legext',
+      'hipabd','hipadd','calf','sit','walk'
     ],
-    upper: profile() === 'Ang'
+    upper:profile()==='Ang'
       ? [
-          'push', 'chest', 'lat', 'row',
-          'shoulder', 'bicep', 'tricep', 'heel', 'walk'
+          'push','chest','lat','row',
+          'shoulder','bicep','tricep','heel','walk'
         ]
       : [
-          'chest', 'row', 'bicep', 'tricep',
-          'sit', 'heel', 'walk'
+          'chest','row','bicep','tricep',
+          'sit','heel','walk'
         ],
-    full: [
-      'legpress', 'legcurl', 'chest',
-      'row', 'legext', 'bridge', 'calf', 'heel', 'walk'
+    full:[
+      'legpress','legcurl','chest','row',
+      'legext','bridge','calf','heel','walk'
     ],
-    cardio: [
-      'walk', 'elliptical', 'stairs', 'bike', 'rowing'
+    cardio:[
+      'walk','elliptical','stairs','bike','rowing'
     ]
   };
 
@@ -589,541 +682,663 @@ function getPlan(type) {
 }
 
 function makeItem(id) {
-  const item = EX[id];
+  const i=EX[id];
 
   return {
-    ...item,
-    entries: item.kind === 'cardio' ? [] : [
-      { reps: '', weight: '' },
-      { reps: '', weight: '' }
+    ...i,
+    entries:i.kind==='cardio'?[]:[
+      {reps:'',weight:''},
+      {reps:'',weight:''}
     ],
-    ease: null,
-    pain: false,
-    skipped: false,
-    minutes: '',
-    level: '',
-    variation: id === 'push' ? 'Incline' : ''
+    ease:null,
+    pain:false,
+    skipped:false,
+    minutes:'',
+    level:'',
+    variation:id==='push'?'Incline':''
   };
 }
 
 function start(type) {
-  if (draft()) {
+  if(!TYPES[type])return;
+
+  if(draft()) {
     toast('Resume or discard the current workout first.');
     return;
   }
 
-  state.drafts[profile()] = {
-    id: globalThis.crypto?.randomUUID?.() ||
-      Date.now().toString() + '-' +
-      Math.random().toString(36).slice(2),
-    date: new Date().toISOString(),
+  state.drafts[profile()]={
+    id:crypto.randomUUID
+      ? crypto.randomUUID()
+      : Date.now().toString()+'-'+
+        Math.random().toString(36).slice(2),
+    date:new Date().toISOString(),
     type,
-    notes: '',
-    items: getPlan(type).map(makeItem)
+    notes:'',
+    items:getPlan(type).map(makeItem)
   };
 
   save();
   go('workout');
 }
 
-function discardDraft() {
-  if (!confirm('Discard the unfinished workout?')) return;
+function discard() {
+  if(!confirm('Discard this unfinished workout?'))return;
 
-  state.drafts[profile()] = null;
+  state.drafts[profile()]=null;
   save();
   go('home');
 }
 
-function recommendation(item) {
+function recommendation(i) {
   let previous;
 
-  for (const workout of logs()) {
-    previous = workout.items.find(i =>
-      i.id === item.id &&
-      (completed(i) || i.pain) &&
-      (i.id !== 'push' || i.variation === item.variation)
+  for(const w of logs()) {
+    previous=w.items.find(x=>
+      x.id===i.id &&
+      (completed(x)||x.pain) &&
+      (
+        i.id!=='push' ||
+        x.variation===i.variation
+      )
     );
 
-    if (previous) break;
+    if(previous)break;
   }
 
-  if (!previous) {
-    return item.kind === 'weight'
-      ? 'First session: select a comfortable weight. Leave 2–3 repetitions in reserve.'
+  if(!previous) {
+    return i.kind==='weight'
+      ? 'First session: choose a comfortable weight; leave 2–3 repetitions in reserve.'
       : 'First session: start at a comfortable pace.';
   }
 
-  if (previous.pain) {
-    return 'Pain was recorded last time. Do not increase resistance; skip painful movements and seek professional guidance.';
+  if(previous.pain) {
+    return 'Pain was recorded last time. Do not increase resistance; seek professional guidance.';
   }
 
-  if (item.kind === 'cardio') {
-    return 'Previous session: ' + previous.minutes +
-      ' minutes. Repeat comfortably before increasing.';
+  if(i.kind==='cardio') {
+    return 'Last session: '+previous.minutes+
+      ' min. Repeat comfortably before increasing.';
   }
 
-  const sets = previous.entries.filter(
-    entry => validSet(previous, entry)
+  const sets=previous.entries.filter(
+    e=>validSet(previous,e)
   );
 
-  if (!sets.length) return 'Choose a comfortable starting load.';
-
-  const reps = sets.map(entry => Number(entry.reps));
-
-  if (item.kind === 'body') {
-    return 'Previous reps: ' + reps.join(' / ') +
-      '. Repeat with controlled technique.';
+  if(!sets.length) {
+    return 'Choose a comfortable load.';
   }
 
-  const weights = sets.map(entry => Number(entry.weight));
-  const weight = Math.min(...weights);
-  const sameWeight = weights.every(w => w === weight);
-  const ease = previous.ease;
+  const reps=sets.map(e=>+e.reps);
 
-  if (ease != null && ease <= 3) {
-    return 'Previous weight: ' + weight +
-      ' kg. Try a lighter, comfortable setting.';
+  if(i.kind==='body') {
+    return 'Previous reps: '+reps.join(' / ')+
+      '. Repeat with good technique.';
   }
 
-  if (
-    ease >= 8 &&
-    sameWeight &&
-    weight > 0 &&
-    sets.length === previous.entries.length &&
-    reps.every(r => r >= item.target)
+  const weights=sets.map(e=>+e.weight);
+  const weight=Math.min(...weights);
+  const ease=previous.ease;
+
+  if(ease!=null && ease<=3) {
+    return 'Last weight: '+weight+
+      ' kg. Try a lighter setting.';
+  }
+
+  if(
+    ease>=8 &&
+    weight>0 &&
+    weights.every(w=>w===weight) &&
+    sets.length===previous.entries.length &&
+    reps.every(r=>r>=i.target)
   ) {
-    return 'Suggested next weight: about ' +
-      Math.round(weight * 1.05 * 10) / 10 +
-      ' kg. Only increase if the smallest available step is no more than 10%; otherwise repeat ' +
-      weight + ' kg.';
+    return 'Suggested: about '+
+      Math.round(weight*1.05*10)/10+
+      ' kg. Increase only if the smallest available step is no more than 10%; otherwise repeat '+
+      weight+' kg.';
   }
 
-  return 'Recommended: repeat around ' + weight +
-    ' kg until all target repetitions feel comfortable.';
+  return 'Recommended: repeat around '+weight+
+    ' kg until all target reps are comfortable.';
 }
 
-function historyRows(workouts) {
-  if (!workouts.length) {
-    return '<div class="card muted">No workouts logged yet.</div>';
-  }
-
-  return workouts.map(w => {
-    const s = summary(w);
-
-    return '<button class="history" onclick="openHistory(\\'' +
-      safe(w.id) + '\\')">' +
-      '<strong>' + TYPES[w.type] + '</strong><br>' +
-      '<small>' + dateLabel(w.date) + ' · ' +
-      s.count + ' exercises · ' + s.sets + ' sets · ' +
-      s.mins + ' min cardio</small></button>';
-  }).join('');
+function connected(p) {
+  return !!(
+    connections[p].key &&
+    (connections[p].url||hostedByScript())
+  );
 }
 
 function cloudBanner() {
-  const p = profile();
+  const p=profile();
 
-  return '<div class="card"><div class="row">' +
-    '<small id="syncStatus">' +
-    safe(status[p] || (
-      connections[p].key
-        ? 'Cloud connection saved'
-        : 'Local mode — connect Google Sheets in Settings'
-    )) +
-    '</small><button class="secondary" onclick="sync(profile())">' +
-    'Sync now</button></div></div>';
+  return `
+    <div class="card">
+      <div class="row">
+        <span class="sync" id="syncStatus">
+          ${esc(status[p]||(
+            connected(p)
+            ? 'Cloud connection saved'
+            : 'Local mode — connect in Settings'
+          ))}
+        </span>
+        <button class="secondary" data-action="sync">
+          Sync now
+        </button>
+      </div>
+    </div>`;
+}
+
+function historyRows(xs) {
+  if(!xs.length) {
+    return '<div class="card muted">No workouts logged yet.</div>';
+  }
+
+  return xs.map(w=>{
+    const s=summary(w);
+
+    return `
+      <button class="history"
+              data-action="open"
+              data-id="${esc(w.id)}">
+        <strong>${TYPES[w.type]}</strong><br>
+        <small>
+          ${dateLabel(w.date)} ·
+          ${s.count} exercises ·
+          ${s.sets} sets ·
+          ${s.mins} min cardio
+        </small>
+      </button>`;
+  }).join('');
 }
 
 function home() {
-  const monday = new Date();
+  const monday=new Date();
 
-  monday.setHours(0, 0, 0, 0);
-  monday.setDate(monday.getDate() -
-    (monday.getDay() + 6) % 7);
+  monday.setHours(0,0,0,0);
 
-  const weekly = logs().filter(w =>
-    new Date(w.date) >= monday
-  ).length;
-
-  const minutes = logs().reduce(
-    (n, w) => n + summary(w).mins, 0
+  monday.setDate(
+    monday.getDate()-(monday.getDay()+6)%7
   );
 
-  return '<section class="hero">' +
-    '<small style="color:#d8e4d9">YOUR WORKOUT JOURNAL</small>' +
-    '<h1>Let’s move, ' + profile() + '.</h1>' +
-    '<p>Build strength at your own pace.</p>' +
-    '<button class="primary" onclick="go(\\'new\\')">＋ New Workout</button>' +
-    '</section>' +
-    '<div class="stats">' +
-    '<div class="stat"><strong>' + weekly +
-    '/3</strong><small>This week</small></div>' +
-    '<div class="stat"><strong>' + logs().length +
-    '</strong><small>Workouts</small></div>' +
-    '<div class="stat"><strong>' + minutes +
-    '</strong><small>Cardio min</small></div></div>' +
-    cloudBanner() +
-    (draft()
-      ? '<div class="card"><strong>Workout in progress</strong>' +
-        '<div class="row"><button class="secondary" onclick="go(\\'workout\\')">Resume Workout</button></div></div>'
-      : '') +
-    '<h2>Past Workouts</h2>' +
-    historyRows(logs().slice(0, 3)) +
-    '<button class="plain" onclick="go(\\'history\\')">View All Workouts</button>';
-}
-
-function newWorkout() {
-  if (draft()) {
-    return '<h1>New Workout</h1>' +
-      '<div class="card"><strong>You have an unfinished workout.</strong>' +
-      '<div class="row">' +
-      '<button class="secondary" onclick="go(\\'workout\\')">Resume</button>' +
-      '<button class="danger" onclick="discardDraft()">Discard</button>' +
-      '</div></div>';
-  }
-
-  const descriptions = {
-    lower: 'Legs, glutes and balance',
-    upper: 'Arms, back and chest',
-    full: 'Whole-body strength',
-    cardio: 'Walking and cardio equipment'
-  };
-
-  return '<h1>New Workout</h1><div class="grid">' +
-    Object.keys(TYPES).map(type =>
-      '<button class="choice" onclick="start(\\'' +
-      type + '\\')"><strong>' + TYPES[type] +
-      '</strong><small>' + descriptions[type] +
-      '</small><p>Start →</p></button>'
-    ).join('') + '</div>';
-}
-
-function updateItem(index, key, value) {
-  draft().items[index][key] = value;
-  save();
-
-  if (['ease', 'skipped', 'pain', 'variation'].includes(key)) {
-    render();
-  } else {
-    updateProgress();
-  }
-}
-
-function updateSet(i, j, key, value) {
-  draft().items[i].entries[j][key] = value;
-  save();
-  updateProgress();
-}
-
-function changeSets(i, delta) {
-  const entries = draft().items[i].entries;
-
-  if (delta > 0 && entries.length < 5) {
-    entries.push({ reps: '', weight: '' });
-  }
-
-  if (delta < 0 && entries.length > 1) {
-    const last = entries[entries.length - 1];
-
-    if (
-      (filled(last.reps) || filled(last.weight)) &&
-      !confirm('Remove the last set and its data?')
-    ) return;
-
-    entries.pop();
-  }
-
-  save();
-  render();
-}
-
-function exerciseCard(item, i) {
-  const disabled = item.skipped ? 'disabled' : '';
-
-  let html =
-    '<div class="card ' + (item.skipped ? 'skipped' : '') + '">' +
-    '<h3>' + safe(item.name) + '</h3>' +
-    '<small>' + (
-      item.kind === 'cardio'
-        ? 'Suggested ' + item.mins + ' minutes'
-        : item.entries.length + ' sets · ' + item.target + ' reps'
-    ) + '</small>' +
-    '<div class="recommendation">' +
-    safe(recommendation(item)) + '</div>';
-
-  if (item.kind === 'cardio') {
-    html += '<label>Minutes</label>' +
-      '<input type="number" min="0" max="600" value="' +
-      safe(item.minutes) + '" placeholder="Minutes" ' +
-      disabled + ' oninput="updateItem(' + i +
-      ',\\'minutes\\',this.value)">' +
-      '<label>Speed / level (optional)</label>' +
-      '<input value="' + safe(item.level) +
-      '" placeholder="e.g. Level 3" ' + disabled +
-      ' oninput="updateItem(' + i + ',\\'level\\',this.value)">';
-  } else {
-    if (item.id === 'push') {
-      const variations = [
-        'Wall', 'High Incline', 'Incline',
-        'Knee', 'Slow Lowering on Toes',
-        'Hand-release on Toes', 'Full on Toes'
-      ];
-
-      html += '<label>Push-up variation</label>' +
-        '<select ' + disabled + ' onchange="updateItem(' + i +
-        ',\\'variation\\',this.value)">' +
-        variations.map(v =>
-          '<option ' + (v === item.variation ? 'selected' : '') +
-          '>' + v + '</option>'
-        ).join('') + '</select>';
-    }
-
-    html += '<div class="set-row">' +
-      '<small>Set</small><small>Reps</small><small>' +
-      (item.kind === 'weight' ? 'Weight (kg)' : 'Resistance') +
-      '</small></div>';
-
-    item.entries.forEach((entry, j) => {
-      html += '<div class="set-row"><strong>' + (j + 1) +
-        '</strong><input type="number" min="1" max="200" ' +
-        disabled + ' value="' + safe(entry.reps) +
-        '" placeholder="' + item.target +
-        '" oninput="updateSet(' + i + ',' + j +
-        ',\\'reps\\',this.value)">' +
-        (
-          item.kind === 'weight'
-            ? '<input type="number" min="0" max="500" step="0.1" ' +
-              disabled + ' value="' + safe(entry.weight) +
-              '" placeholder="kg" oninput="updateSet(' +
-              i + ',' + j + ',\\'weight\\',this.value)">'
-            : '<small>Bodyweight</small>'
-        ) + '</div>';
-    });
-
-    html += '<div class="row">' +
-      '<button class="plain" ' + disabled +
-      ' onclick="changeSets(' + i + ',-1)">− Set</button>' +
-      '<button class="secondary" ' + disabled +
-      ' onclick="changeSets(' + i + ',1)">＋ Set</button></div>';
-  }
-
-  html += '<label>How easy was it? ' +
-    (item.ease ?? '—') + '/10</label><div class="rating">';
-
-  for (let n = 1; n <= 10; n++) {
-    html += '<button ' + disabled +
-      ' class="' + (item.ease === n ? 'selected' : '') +
-      '" onclick="updateItem(' + i + ',\\'ease\\',' + n +
-      ')">' + n + '</button>';
-  }
-
-  html += '</div><div class="rating-label">' +
-    '<span>Very hard</span><span>Very easy</span></div>' +
-    '<div class="row"><label><input type="checkbox" ' +
-    (item.pain ? 'checked' : '') + ' ' + disabled +
-    ' onchange="updateItem(' + i + ',\\'pain\\',this.checked)">' +
-    ' Pain or discomfort</label>' +
-    '<button class="plain" onclick="updateItem(' +
-    i + ',\\'skipped\\',' + !item.skipped + ')">' +
-    (item.skipped ? 'Restore' : 'Skip') + '</button></div>';
-
-  if (item.pain) {
-    html += '<div class="notice">Stop this movement if it causes pain. Do not increase resistance until reviewed.</div>';
-  }
-
-  return html + '</div>';
-}
-
-function addExercise() {
-  const id = $('extra').value;
-
-  if (!EX[id] || !allowed(id)) return;
-
-  if (draft().items.some(item => item.id === id)) return;
-
-  draft().items.push(makeItem(id));
-  save();
-  render();
-}
-
-function updateProgress() {
-  const workout = draft();
-
-  if (!workout || !$('progressText')) return;
-
-  const n = workout.items.filter(
-    i => completed(i) || i.skipped
+  const week=logs().filter(
+    w=>new Date(w.date)>=monday
   ).length;
 
-  $('progressText').textContent =
-    n + ' of ' + workout.items.length + ' reviewed';
+  const mins=logs().reduce(
+    (n,w)=>n+summary(w).mins,0
+  );
 
-  $('progressBar').style.width =
-    (100 * n / workout.items.length) + '%';
+  return `
+    <section class="hero">
+      <small style="color:#d8e4d9">
+        YOUR WORKOUT JOURNAL
+      </small>
+      <h1>Let's move, ${profile()}.</h1>
+      <p>Build strength at your own pace.</p>
+      <button class="primary wide" data-go="new">
+        ＋ New Workout
+      </button>
+    </section>
+
+    <div class="stats">
+      <div class="stat">
+        <strong>${week}/3</strong>
+        <small>This week</small>
+      </div>
+      <div class="stat">
+        <strong>${logs().length}</strong>
+        <small>Workouts</small>
+      </div>
+      <div class="stat">
+        <strong>${mins}</strong>
+        <small>Cardio min</small>
+      </div>
+    </div>
+
+    ${cloudBanner()}
+
+    ${draft()
+      ? `<div class="card">
+          <strong>Workout in progress</strong>
+          <div class="row">
+            <button class="secondary" data-go="workout">
+              Resume Workout
+            </button>
+          </div>
+        </div>`
+      : ''
+    }
+
+    <h2>Past Workouts</h2>
+
+    ${historyRows(logs().slice(0,3))}
+
+    <button class="plain wide" data-go="history">
+      View All Workouts
+    </button>`;
+}
+
+function newPage() {
+  if(draft()) {
+    return `
+      <h1>New Workout</h1>
+      <div class="card">
+        <strong>Unfinished workout</strong>
+        <div class="row">
+          <button class="secondary" data-go="workout">
+            Resume
+          </button>
+          <button class="danger" data-action="discard">
+            Discard
+          </button>
+        </div>
+      </div>`;
+  }
+
+  return `
+    <h1>New Workout</h1>
+    <div class="grid">
+      ${Object.keys(TYPES).map((t,i)=>`
+        <button class="choice"
+                data-action="start"
+                data-type="${t}">
+          <span>${['↟','↗','✳','∿'][i]}</span>
+          <strong>${TYPES[t]}</strong>
+          <small>${DESC[t]}</small>
+        </button>
+      `).join('')}
+    </div>`;
+}
+
+function progress() {
+  const w=draft();
+
+  if(!w)return;
+
+  const n=w.items.filter(
+    i=>completed(i)||i.skipped
+  ).length;
+
+  if($('progressText')) {
+    $('progressText').textContent=
+      n+' of '+w.items.length+' reviewed';
+  }
+
+  if($('progressBar')) {
+    $('progressBar').style.width=
+      100*n/w.items.length+'%';
+  }
+}
+
+function exerciseCard(i,k) {
+  const dis=i.skipped?'disabled':'';
+  let fields='';
+
+  if(i.kind==='cardio') {
+    fields=`
+      <label>Minutes</label>
+      <input type="number"
+             inputmode="numeric"
+             min="0"
+             max="600"
+             value="${esc(i.minutes)}"
+             placeholder="${i.mins}"
+             data-i="${k}"
+             data-field="minutes"
+             ${dis}>
+
+      <label>Speed / level (optional)</label>
+      <input value="${esc(i.level)}"
+             data-i="${k}"
+             data-field="level"
+             placeholder="e.g. Level 3"
+             ${dis}>`;
+  } else {
+
+    if(i.id==='push') {
+      const variations=[
+        'Wall','High Incline','Incline','Knee',
+        'Slow Lowering on Toes',
+        'Hand-release on Toes','Full on Toes'
+      ];
+
+      fields+=`
+        <label>Push-up variation</label>
+        <select data-i="${k}"
+                data-field="variation"
+                ${dis}>
+          ${variations.map(v=>`
+            <option ${v===i.variation?'selected':''}>
+              ${v}
+            </option>
+          `).join('')}
+        </select>`;
+    }
+
+    fields+=`
+      <div class="setrow">
+        <small>Set</small>
+        <small>Reps</small>
+        <small>
+          ${i.kind==='weight'
+            ? 'Weight (kg)'
+            : 'Resistance'}
+        </small>
+      </div>
+
+      ${i.entries.map((e,j)=>`
+        <div class="setrow">
+          <strong>${j+1}</strong>
+
+          <input type="number"
+                 inputmode="numeric"
+                 min="1"
+                 max="200"
+                 placeholder="${i.target}"
+                 value="${esc(e.reps)}"
+                 data-i="${k}"
+                 data-j="${j}"
+                 data-field="reps"
+                 ${dis}>
+
+          ${i.kind==='weight'
+            ? `<input type="number"
+                      inputmode="decimal"
+                      min="0"
+                      max="500"
+                      step="0.1"
+                      placeholder="kg"
+                      value="${esc(e.weight)}"
+                      data-i="${k}"
+                      data-j="${j}"
+                      data-field="weight"
+                      ${dis}>`
+            : '<small>Bodyweight</small>'
+          }
+        </div>
+      `).join('')}
+
+      <div class="row">
+        <button class="plain"
+                data-action="minus"
+                data-i="${k}"
+                ${i.entries.length<=1||i.skipped?'disabled':''}>
+          − Set
+        </button>
+
+        <button class="secondary"
+                data-action="plus"
+                data-i="${k}"
+                ${i.entries.length>=5||i.skipped?'disabled':''}>
+          ＋ Set
+        </button>
+      </div>`;
+  }
+
+  return `
+    <article class="card ${i.skipped?'skipped':''}">
+      <h3>${esc(i.name)}</h3>
+
+      <small>
+        ${i.kind==='cardio'
+          ? 'Suggested '+i.mins+' min'
+          : i.entries.length+' sets · '+i.target+' reps'}
+      </small>
+
+      <div class="recommend">
+        ${esc(recommendation(i))}
+      </div>
+
+      ${fields}
+
+      <label>How easy was it? ${i.ease??'—'}/10</label>
+
+      <div class="rating">
+        ${Array.from({length:10},(_,n)=>`
+          <button class="${i.ease===n+1?'selected':''}"
+                  data-action="ease"
+                  data-i="${k}"
+                  data-value="${n+1}"
+                  ${dis}>
+            ${n+1}
+          </button>
+        `).join('')}
+      </div>
+
+      <div class="scale">
+        <span>1 — Very hard</span>
+        <span>10 — Very easy</span>
+      </div>
+
+      <div class="row">
+        <label>
+          <input type="checkbox"
+                 data-i="${k}"
+                 data-field="pain"
+                 ${i.pain?'checked':''}
+                 ${dis}>
+          Pain or discomfort
+        </label>
+
+        <button class="plain"
+                data-action="skip"
+                data-i="${k}">
+          ${i.skipped?'Restore':'Skip exercise'}
+        </button>
+      </div>
+
+      ${i.pain
+        ? '<div class="notice">Stop painful movements. Do not increase resistance until reviewed.</div>'
+        : ''
+      }
+    </article>`;
 }
 
 function workoutPage() {
-  const w = draft();
+  const w=draft();
 
-  if (!w) return newWorkout();
+  if(!w)return newPage();
 
-  const n = w.items.filter(
-    i => completed(i) || i.skipped
+  const n=w.items.filter(
+    i=>completed(i)||i.skipped
   ).length;
 
-  const extras = Object.values(EX).filter(item =>
-    allowed(item.id) &&
-    !w.items.some(i => i.id === item.id) &&
-    (w.type !== 'cardio' || item.kind === 'cardio')
+  const extras=Object.values(EX).filter(
+    i=>allowed(i.id) &&
+    !w.items.some(x=>x.id===i.id) &&
+    (w.type!=='cardio'||i.kind==='cardio')
   );
 
-  return '<div class="row"><h1>' + TYPES[w.type] + '</h1>' +
-    '<button class="plain" onclick="go(\\'home\\')">Save & Exit</button></div>' +
-    '<small id="progressText">' + n + ' of ' +
-    w.items.length + ' reviewed</small>' +
-    '<div class="progress"><div id="progressBar" style="width:' +
-    100 * n / w.items.length + '%"></div></div>' +
+  return `
+    <div class="row">
+      <h1>${TYPES[w.type]}</h1>
+      <button class="plain" data-go="home">
+        Save & Exit
+      </button>
+    </div>
 
-    (
-      profile() === 'Peta' && w.type === 'upper'
-        ? '<div class="notice">Shoulder-friendly plan: upper-body movements are only included after being individually cleared in Settings.</div>'
-        : ''
-    ) +
+    <small id="progressText">
+      ${n} of ${w.items.length} reviewed
+    </small>
 
-    (
-      w.type === 'cardio'
-        ? '<p class="muted">Choose any machines you wish to use. Skip the others.</p>'
-        : '<p class="muted">Warm up with 5–10 minutes of comfortable movement. Skip any exercise you do not complete.</p>'
-    ) +
+    <div class="progress">
+      <div id="progressBar"
+           style="width:${100*n/w.items.length}%">
+      </div>
+    </div>
 
-    w.items.map(exerciseCard).join('') +
+    ${profile()==='Peta'&&w.type==='upper'
+      ? '<div class="notice">Shoulder-friendly plan: upper-body exercises are included only if professionally cleared and enabled in Settings.</div>'
+      : ''
+    }
 
-    (
-      extras.length
-        ? '<div class="card"><label>Add Exercise</label>' +
-          '<select id="extra">' +
-          extras.map(i =>
-            '<option value="' + i.id + '">' +
-            safe(i.name) + '</option>'
-          ).join('') +
-          '</select><button class="secondary" onclick="addExercise()">Add Exercise</button></div>'
-        : ''
-    ) +
+    <p class="muted">
+      ${w.type==='cardio'
+        ? 'Choose any machines you want; skip the others.'
+        : 'Warm up for 5–10 minutes. Log actual sets and skip anything you do not do.'}
+    </p>
 
-    '<div class="card"><label>Workout Notes</label>' +
-    '<textarea oninput="draft().notes=this.value;save()">' +
-    safe(w.notes) + '</textarea></div>' +
-    '<button class="primary" onclick="finish()">Finish Workout</button>' +
-    '<div class="row"><button class="danger" onclick="discardDraft()">Discard Workout</button></div>';
+    ${w.items.map(exerciseCard).join('')}
+
+    ${extras.length
+      ? `<div class="card">
+          <label>Add Exercise</label>
+          <select id="extra">
+            ${extras.map(i=>`
+              <option value="${i.id}">
+                ${esc(i.name)}
+              </option>
+            `).join('')}
+          </select>
+          <button class="secondary" data-action="add">
+            Add Exercise
+          </button>
+        </div>`
+      : ''
+    }
+
+    <div class="card">
+      <label>Workout Notes</label>
+      <textarea id="notes">${esc(w.notes)}</textarea>
+    </div>
+
+    <button class="primary wide" data-action="finish">
+      Finish Workout
+    </button>
+
+    <div class="row">
+      <button class="danger" data-action="discard">
+        Discard Workout
+      </button>
+    </div>`;
 }
 
 function finish() {
-  const w = draft();
+  const w=draft();
 
-  if (!w.items.some(completed)) {
+  if(!w||!w.items.some(completed)) {
     toast('Log at least one set or cardio duration.');
     return;
   }
 
-  const invalid = w.items.some(item => {
-    if (item.skipped) return false;
+  const invalid=w.items.some(i=>
+    !i.skipped &&
+    (
+      i.kind==='cardio'
+      ? i.minutes!=='' &&
+        (
+          !filled(i.minutes)||
+          +i.minutes<=0||
+          +i.minutes>600
+        )
+      : i.entries.some(e=>
+          (
+            filled(e.reps)||
+            (i.kind==='weight'&&filled(e.weight))
+          ) &&
+          !validSet(i,e)
+        )
+    )
+  );
 
-    if (item.kind === 'cardio') {
-      return item.minutes !== '' &&
-        (!filled(item.minutes) ||
-          Number(item.minutes) <= 0 ||
-          Number(item.minutes) > 600);
-    }
-
-    return item.entries.some(entry =>
-      (
-        filled(entry.reps) ||
-        (item.kind === 'weight' && filled(entry.weight))
-      ) &&
-      !validSet(item, entry)
-    );
-  });
-
-  if (invalid) {
-    toast('Please check incomplete or invalid set entries.');
+  if(invalid) {
+    toast('Check incomplete or invalid entries.');
     return;
   }
 
-  if (
-    w.items.some(i => completed(i) && i.ease == null) &&
-    !confirm('Some completed exercises have no ease rating. Save anyway?')
-  ) return;
+  if(
+    w.items.some(i=>completed(i)&&i.ease==null) &&
+    !confirm('Some exercises have no ease rating. Save anyway?')
+  )return;
 
-  w.finished = new Date().toISOString();
+  w.finished=new Date().toISOString();
 
   logs().unshift(w);
-  state.drafts[profile()] = null;
+
+  state.drafts[profile()]=null;
 
   save();
 
-  currentId = w.id;
+  currentId=w.id;
+
   go('detail');
 
   toast('Workout saved locally.');
+
   sync(profile());
 }
 
 function historyPage() {
-  return '<h1>Past Workouts</h1>' +
-    cloudBanner() + historyRows(logs());
-}
-
-function openHistory(id) {
-  currentId = id;
-  go('detail');
+  return `
+    <h1>Past Workouts</h1>
+    ${cloudBanner()}
+    ${historyRows(logs())}`;
 }
 
 function detailPage() {
-  const w = logs().find(x => x.id === currentId);
+  const w=logs().find(x=>x.id===currentId);
 
-  if (!w) return historyPage();
+  if(!w)return historyPage();
 
-  return '<h1>' + TYPES[w.type] + '</h1>' +
-    '<p>' + dateLabel(w.date) + '</p>' +
-    cloudBanner() +
+  return `
+    <h1>${TYPES[w.type]}</h1>
+    <p>${dateLabel(w.date)}</p>
 
-    w.items.filter(completed).map(item =>
-      '<div class="card"><h3>' + safe(item.name) + '</h3>' +
-      (
-        item.kind === 'cardio'
-          ? safe(item.minutes) + ' minutes' +
-            (item.level ? ' · ' + safe(item.level) : '')
-          : item.entries
-            .filter(e => validSet(item, e))
-            .map(e =>
-              safe(e.reps) + ' reps' +
-              (item.kind === 'weight'
-                ? ' × ' + safe(e.weight) + ' kg' : '')
-            ).join('<br>')
-      ) +
-      '<p class="muted">Ease: ' + (item.ease ?? 'Not rated') +
-      '/10' + (item.pain ? ' · Pain recorded' : '') +
-      '</p></div>'
-    ).join('') +
+    ${cloudBanner()}
 
-    (w.notes
-      ? '<div class="card"><h3>Notes</h3>' +
-        safe(w.notes) + '</div>'
-      : '') +
+    ${w.items.filter(completed).map(i=>`
+      <div class="card">
+        <h3>
+          ${esc(i.name)}
+          ${i.id==='push'?' · '+esc(i.variation):''}
+        </h3>
 
-    '<button class="danger" onclick="deleteWorkout()">Delete Workout</button>';
+        ${i.kind==='cardio'
+          ? esc(i.minutes)+' minutes'+
+            (i.level?' · '+esc(i.level):'')
+          : i.entries
+              .filter(e=>validSet(i,e))
+              .map(e=>
+                esc(e.reps)+' reps'+
+                (i.kind==='weight'
+                  ? ' × '+esc(e.weight)+' kg'
+                  : '')
+              ).join('<br>')
+        }
+
+        <p class="muted">
+          Ease: ${i.ease??'Not rated'}/10
+          ${i.pain?' · Pain recorded':''}
+        </p>
+      </div>
+    `).join('')}
+
+    ${w.notes
+      ? `<div class="card">
+          <h3>Notes</h3>${esc(w.notes)}
+        </div>`
+      : ''
+    }
+
+    <button class="danger wide" data-action="delete">
+      Delete Workout
+    </button>`;
 }
 
-function deleteWorkout() {
-  if (!confirm('Delete this workout locally and from cloud history?')) return;
+function removeWorkout() {
+  if(!confirm(
+    'Delete this workout locally and from cloud history?'
+  ))return;
 
-  const p = profile();
+  const p=profile();
 
-  state.deleted[p] = [
-    ...new Set([...state.deleted[p], currentId])
+  state.deleted[p]=[
+    ...new Set([...state.deleted[p],currentId])
   ];
 
-  state.logs[p] = state.logs[p].filter(
-    w => w.id !== currentId
+  state.logs[p]=logs().filter(
+    w=>w.id!==currentId
   );
 
   save();
@@ -1131,289 +1346,516 @@ function deleteWorkout() {
   sync(p);
 }
 
-function changeClearance(id, checked) {
-  if (draft()) {
-    toast('Finish or discard the current workout first.');
-    render();
-    return;
-  }
-
-  const p = profile();
-
-  state.cleared[p] = checked
-    ? [...new Set([...state.cleared[p], id])]
-    : state.cleared[p].filter(x => x !== id);
-
-  save();
-}
-
 function hostedByScript() {
-  return typeof google !== 'undefined' &&
+  return typeof google!=='undefined' &&
     !!google.script?.run;
 }
 
 function settingsPage() {
-  const p = profile();
-  const c = connections[p];
+  const p=profile();
+  const c=connections[p];
 
-  return '<h1>Settings</h1>' +
-    '<div class="card"><h3>Google Sheets Connection</h3>' +
-    '<p class="muted">Set up the private connection once on this device.</p>' +
+  return `
+    <h1>Settings</h1>
 
-    (hostedByScript()
-      ? ''
-      : '<label>Apps Script Web App URL</label>' +
-        '<input id="apiUrl" type="url" value="' +
-        safe(c.url) + '" placeholder="https://script.google.com/macros/s/.../exec">') +
+    <div class="card">
+      <h3>Google Sheets Connection</h3>
+      <p class="muted">
+        Set up the private connection once on your own trusted device.
+      </p>
 
-    '<label>Private Access Key</label>' +
-    '<input id="accessKey" type="password" autocomplete="off" value="' +
-    safe(c.key) + '" placeholder="Paste the 64-character access key">' +
-    '<button class="primary" onclick="connect()">Connect & Sync</button>' +
-    '<div class="row"><button class="plain" onclick="disconnect()">Disconnect</button></div>' +
-    '<p id="syncStatus" class="muted">' +
-    safe(status[p] || (c.key ? 'Connection saved' : 'Not connected')) +
-    '</p></div>' +
+      ${hostedByScript()
+        ? ''
+        : `<label>Apps Script Web App URL</label>
+           <input id="apiUrl"
+                  type="url"
+                  value="${esc(c.url)}"
+                  placeholder="https://script.google.com/macros/s/.../exec">`
+      }
 
-    (
-      p === 'Peta'
-        ? '<div class="card"><h3>Shoulder-Friendly Exercises</h3>' +
-          '<p class="muted">Enable a movement only after individual clearance from a treating health professional.</p>' +
-          ['chest', 'row', 'bicep', 'tricep'].map(id =>
-            '<div class="row"><label><input type="checkbox" ' +
-            (state.cleared.Peta.includes(id) ? 'checked' : '') +
-            ' onchange="changeClearance(\\'' + id +
-            '\\',this.checked)">' + EX[id].name + '</label></div>'
-          ).join('') + '</div>'
-        : ''
-    ) +
+      <label>Private Access Key</label>
+      <input id="accessKey"
+             type="password"
+             autocomplete="off"
+             value="${esc(c.key)}"
+             placeholder="Paste your access key">
 
-    '<div class="card"><h3>Data Backup</h3>' +
-    '<p class="muted">Completed workouts sync to Google Sheets when connected. Drafts remain on this device. Local histories and remembered keys are accessible to anyone using the device.</p>' +
-    '<button class="secondary" onclick="exportBackup()">Export Backup</button>' +
-    '</div>';
+      <button class="primary wide" data-action="connect">
+        Connect & Sync
+      </button>
+
+      <div class="row">
+        <button class="plain" data-action="disconnect">
+          Disconnect
+        </button>
+      </div>
+
+      <p class="sync" id="syncStatus">
+        ${esc(status[p]||(
+          connected(p)?'Connection saved':'Not connected'
+        ))}
+      </p>
+    </div>
+
+    ${p==='Peta'
+      ? `<div class="card">
+          <h3>Shoulder-Friendly Exercises</h3>
+          <p class="muted">
+            Enable these movements only after individual clearance from a treating professional.
+          </p>
+
+          ${['chest','row','bicep','tricep'].map(id=>`
+            <div class="row">
+              <label>
+                <input type="checkbox"
+                       data-clear="${id}"
+                       ${state.cleared.Peta.includes(id)?'checked':''}>
+                ${EX[id].name}
+              </label>
+            </div>
+          `).join('')}
+        </div>`
+      : ''
+    }
+
+    <div class="card">
+      <h3>Data Backup</h3>
+      <p class="muted">
+        Completed workouts sync when connected. Drafts stay on this device. Local histories and remembered keys are not password-protected; use your own device and keep backups private.
+      </p>
+      <button class="secondary" data-action="export">
+        Export Backup
+      </button>
+    </div>`;
 }
 
 function connect() {
-  const p = profile();
+  const p=profile();
 
-  if (busy[p]) {
+  if(busy[p]) {
     toast('Wait for the current sync.');
     return;
   }
 
-  const url = hostedByScript()
-    ? '' : $('apiUrl').value.trim();
+  const url=hostedByScript()
+    ? ''
+    : $('apiUrl').value.trim();
 
-  const key = $('accessKey').value.trim();
+  const key=$('accessKey').value.trim();
 
-  if (
-    !hostedByScript() &&
-    !/^https:\\/\\/script\\.google\\.com\\/macros\\/s\\/[A-Za-z0-9_-]+\\/exec$/.test(url)
-  ) {
-    toast('Enter the full Web App URL ending in /exec.');
+  if(!hostedByScript()) {
+    try {
+      const u=new URL(url);
+
+      if(
+        u.protocol!=='https:' ||
+        u.hostname!=='script.google.com' ||
+        !u.pathname.startsWith('/macros/s/') ||
+        !u.pathname.endsWith('/exec') ||
+        u.search ||
+        u.hash
+      )throw Error();
+
+    } catch(e) {
+      toast('Enter the full Apps Script URL ending in /exec.');
+      return;
+    }
+  }
+
+  if(!/^[a-f0-9]{64}$/.test(key)) {
+    toast('Enter the full 64-character profile key.');
     return;
   }
 
-  if (!/^[a-f0-9]{64}$/.test(key)) {
-    toast('Enter the full 64-character access key.');
-    return;
-  }
-
-  connections[p] = { url, key, known: [] };
+  connections[p]={
+    url,
+    key,
+    known:[]
+  };
 
   saveConnections();
+
   sync(p);
 }
 
 function disconnect() {
-  const p = profile();
+  const p=profile();
 
-  if (busy[p]) {
-    toast('Wait for the current sync.');
+  if(busy[p]) {
+    toast('Wait for sync.');
     return;
   }
 
-  if (!confirm('Disconnect the cloud connection? Local workouts will remain.')) {
-    return;
-  }
+  if(!confirm(
+    'Disconnect? Local workouts will remain.'
+  ))return;
 
-  connections[p] = emptyConnection();
-  status[p] = 'Disconnected — local storage only';
+  connections[p]=emptyConnection();
+
+  status[p]='Disconnected — saved locally';
 
   saveConnections();
+
   render();
 }
 
-function setStatus(p, message) {
-  status[p] = message;
+function setStatus(p,msg) {
+  status[p]=msg;
 
-  if (profile() === p && $('syncStatus')) {
-    $('syncStatus').textContent = message;
+  if(profile()===p&&$('syncStatus')) {
+    $('syncStatus').textContent=msg;
   }
 }
 
-function callServer(c, payload) {
-  if (hostedByScript()) {
-    return new Promise((resolve, reject) => {
+function callServer(c,payload) {
+  if(hostedByScript()) {
+    return new Promise((resolve,reject)=>
       google.script.run
         .withSuccessHandler(resolve)
         .withFailureHandler(reject)
-        .syncFromApp(payload);
-    });
+        .syncFromApp(payload)
+    );
   }
 
-  return fetch(c.url, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'text/plain;charset=UTF-8'
+  return fetch(c.url,{
+    method:'POST',
+    headers:{
+      'Content-Type':'text/plain;charset=UTF-8'
     },
-    credentials: 'omit',
-    redirect: 'follow',
-    body: JSON.stringify(payload)
-  }).then(response => {
-    if (!response.ok) {
-      throw new Error('Connection failed');
-    }
+    credentials:'omit',
+    redirect:'follow',
+    body:JSON.stringify(payload)
+  }).then(r=>{
+    if(!r.ok)throw Error('HTTP '+r.status);
 
-    return response.json();
+    return r.json();
   });
 }
 
 async function sync(p) {
-  const c = connections[p];
-
-  if (!c.key || (!hostedByScript() && !c.url)) {
-    setStatus(p, 'Local mode — connect in Settings.');
+  if(!connected(p)||busy[p]) {
+    if(!connected(p)) {
+      setStatus(p,'Local mode — connect in Settings.');
+    }
     return;
   }
 
-  if (busy[p]) return;
+  const c=connections[p];
 
-  busy[p] = true;
+  busy[p]=true;
 
-  setStatus(p, 'Synchronising...');
+  setStatus(p,'Synchronising...');
 
-  const known = new Set(c.known || []);
-  const deleted = new Set(state.deleted[p]);
+  const known=new Set(c.known||[]);
+  const deleted=new Set(state.deleted[p]);
 
-  const unsent = state.logs[p].filter(w =>
-    !known.has(w.id) && !deleted.has(w.id)
-  ).slice(0, 100);
+  const unsent=state.logs[p].filter(
+    w=>!known.has(w.id)&&!deleted.has(w.id)
+  ).slice(0,100);
 
   try {
-    const result = await callServer(c, {
-      profile: p,
-      key: c.key,
-      workouts: unsent,
-      deleted: state.deleted[p]
+    const result=await callServer(c,{
+      profile:p,
+      key:c.key,
+      workouts:unsent,
+      deleted:[...deleted]
     });
 
-    if (!result.ok) {
-      throw new Error(result.error || 'Sync failed');
+    if(!result?.ok) {
+      throw Error(result?.error||'Sync failed');
     }
 
-    if (
+    if(
       !Array.isArray(result.workouts) ||
       !Array.isArray(result.deleted)
     ) {
-      throw new Error('Unexpected server response');
+      throw Error('Unexpected response');
     }
 
-    const removed = new Set([
+    const removed=new Set([
       ...result.deleted,
       ...state.deleted[p]
     ]);
 
-    const merged = new Map();
+    const merged=new Map();
 
-    state.logs[p].forEach(w => {
-      if (!removed.has(w.id)) merged.set(w.id, w);
+    state.logs[p].forEach(w=>{
+      if(!removed.has(w.id)) {
+        merged.set(w.id,w);
+      }
     });
 
-    result.workouts.forEach(w => {
-      if (!removed.has(w.id)) merged.set(w.id, w);
+    result.workouts.forEach(w=>{
+      if(!removed.has(w.id)) {
+        merged.set(w.id,w);
+      }
     });
 
-    state.logs[p] = [...merged.values()].sort(
-      (a, b) => new Date(b.date) - new Date(a.date)
+    state.logs[p]=[...merged.values()].sort(
+      (a,b)=>new Date(b.date)-new Date(a.date)
     );
 
-    c.known = result.workouts.map(w => w.id);
-    state.deleted[p] = [...removed];
+    c.known=result.workouts.map(w=>w.id);
+
+    state.deleted[p]=[...removed];
 
     save();
     saveConnections();
 
-    const remaining = state.logs[p].some(
-      w => !c.known.includes(w.id)
+    setStatus(
+      p,
+      state.logs[p].some(w=>!c.known.includes(w.id))
+        ? 'More records pending — tap Sync now'
+        : 'Synced successfully'
     );
 
-    setStatus(p, remaining
-      ? 'More records pending — tap Sync now'
-      : 'Synced successfully');
-
-    if (
-      profile() === p &&
-      ['home', 'history', 'detail'].includes(page)
+    if(
+      profile()===p &&
+      ['home','history','detail'].includes(page)
     ) {
       render();
     }
 
-  } catch (error) {
-    setStatus(p,
-      'Sync failed. Local workouts are retained. ' + error.message
+  } catch(e) {
+    setStatus(
+      p,
+      'Sync failed — local workouts retained. '+e.message
     );
 
-    toast('Sync failed. Check connection in Settings.');
+    toast('Sync failed. Check Settings.');
+
   } finally {
-    busy[p] = false;
+    busy[p]=false;
   }
 }
 
 function exportBackup() {
-  const file = new Blob(
-    [JSON.stringify(state, null, 2)],
-    { type: 'application/json' }
+  const blob=new Blob(
+    [JSON.stringify(state,null,2)],
+    {type:'application/json'}
   );
 
-  const url = URL.createObjectURL(file);
-  const link = document.createElement('a');
+  const url=URL.createObjectURL(blob);
 
-  link.href = url;
-  link.download = 'fisher-fitness-backup.json';
-  link.click();
+  const a=document.createElement('a');
 
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  a.href=url;
+  a.download='fisher-fitness-backup.json';
+
+  a.click();
+
+  setTimeout(
+    ()=>URL.revokeObjectURL(url),
+    1000
+  );
 }
 
 function render() {
-  $('profiles').innerHTML = USERS.map(name =>
-    '<button class="' +
-    (profile() === name ? 'active' : '') +
-    '" onclick="chooseProfile(\\'' + name + '\\')">' +
-    name + '</button>'
-  ).join('');
+  $('profiles').innerHTML=USERS.map(p=>`
+    <button class="${profile()===p?'active':''}"
+            data-profile="${p}">
+      ${p}
+    </button>
+  `).join('');
 
-  const pages = {
+  const pages={
     home,
-    new: newWorkout,
-    workout: workoutPage,
-    history: historyPage,
-    detail: detailPage,
-    settings: settingsPage
+    new:newPage,
+    workout:workoutPage,
+    history:historyPage,
+    detail:detailPage,
+    settings:settingsPage
   };
 
-  $('main').innerHTML = (pages[page] || home)();
+  $('main').innerHTML=(pages[page]||home)();
 }
+
+document.addEventListener('click',event=>{
+  const b=event.target.closest('button');
+
+  if(!b||b.disabled)return;
+
+  const d=b.dataset;
+
+  if(d.profile) {
+    chooseProfile(d.profile);
+    return;
+  }
+
+  if(d.go) {
+    go(d.go);
+    return;
+  }
+
+  const i=draft()?.items[Number(d.i)];
+
+  switch(d.action) {
+
+    case 'start':
+      start(d.type);
+      break;
+
+    case 'discard':
+      discard();
+      break;
+
+    case 'finish':
+      finish();
+      break;
+
+    case 'open':
+      currentId=d.id;
+      go('detail');
+      break;
+
+    case 'delete':
+      removeWorkout();
+      break;
+
+    case 'connect':
+      connect();
+      break;
+
+    case 'disconnect':
+      disconnect();
+      break;
+
+    case 'sync':
+      sync(profile());
+      break;
+
+    case 'export':
+      exportBackup();
+      break;
+
+    case 'ease':
+      if(i) {
+        i.ease=+d.value;
+        save();
+        render();
+      }
+      break;
+
+    case 'skip':
+      if(i) {
+        i.skipped=!i.skipped;
+        save();
+        render();
+      }
+      break;
+
+    case 'plus':
+      if(i&&i.entries.length<5) {
+        i.entries.push({
+          reps:'',
+          weight:''
+        });
+
+        save();
+        render();
+      }
+      break;
+
+    case 'minus':
+      if(i&&i.entries.length>1) {
+        const last=i.entries.at(-1);
+
+        if(
+          (filled(last.reps)||filled(last.weight)) &&
+          !confirm('Remove the last set and its data?')
+        )break;
+
+        i.entries.pop();
+
+        save();
+        render();
+      }
+      break;
+
+    case 'add': {
+      const id=$('extra')?.value;
+
+      if(
+        EX[id] &&
+        allowed(id) &&
+        !draft().items.some(x=>x.id===id)
+      ) {
+        draft().items.push(makeItem(id));
+
+        save();
+        render();
+      }
+
+      break;
+    }
+  }
+});
+
+function fieldChange(e) {
+  const el=e.target;
+  const d=el.dataset;
+
+  if(el.id==='notes'&&draft()) {
+    draft().notes=el.value;
+    save();
+    return;
+  }
+
+  if(d.clear) {
+    if(draft()) {
+      toast('Finish or discard your draft first.');
+      render();
+      return;
+    }
+
+    const a=state.cleared[profile()];
+
+    state.cleared[profile()]=el.checked
+      ? [...new Set([...a,d.clear])]
+      : a.filter(x=>x!==d.clear);
+
+    save();
+
+    return;
+  }
+
+  if(
+    d.i===undefined ||
+    !d.field ||
+    !draft()
+  )return;
+
+  const i=draft().items[Number(d.i)];
+
+  if(!i)return;
+
+  if(d.j!==undefined) {
+    i.entries[Number(d.j)][d.field]=el.value;
+  } else {
+    i[d.field]=el.type==='checkbox'
+      ? el.checked
+      : el.value;
+  }
+
+  save();
+
+  if(['pain','variation'].includes(d.field)) {
+    render();
+  } else {
+    progress();
+  }
+}
+
+document.addEventListener('input',fieldChange);
+
+window.addEventListener(
+  'online',
+  ()=>sync(profile())
+);
 
 render();
 sync(profile());
 
-window.addEventListener('online', () => {
-  sync(profile());
-});
 </script>
-
 </body>
 </html>
